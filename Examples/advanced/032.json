@@ -77,14 +77,15 @@
           "size": 10,
           "weight": "semibold",
           "color": "muted",
-          "offsetY": 64,
+          "offsetY": 61,
           "width": 118,
           "alignment": "center"
         }
       }
     ],
     "style": {
-      "alignment": "center"
+      "alignment": "center",
+      "height": 136
     }
   },
   "actions": {
