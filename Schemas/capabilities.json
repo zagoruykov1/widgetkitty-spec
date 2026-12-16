@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "0.12",
+  "actions": [
+    {
+      "id": "state.add",
+      "field": "add",
+      "title": {
+        "en": "Increment",
+        "ru": "Прибавить"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/add",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "state.set",
+      "field": "set",
+      "title": {
+        "en": "Set value",
+        "ru": "Задать значение"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/set",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "state.toggle",
+      "field": "toggle",
+      "title": {
+        "en": "Switch on or off",
+        "ru": "Переключить"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/toggle",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "state.cycle",
+      "field": "cycle",
+      "title": {
+        "en": "Cycle",
+        "ru": "По кругу"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/cycle",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "state.random",
+      "field": "random",
+      "title": {
+        "en": "Random value",
+        "ru": "Случайное значение"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/random",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "state.shuffle",
+      "field": "shuffle",
+      "title": {
+        "en": "Shuffle",
+        "ru": "Перемешать"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/shuffle",
+      "documentation": "../docs/widget-spec.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "timer.toggle",
+      "field": "timer",
+      "title": {
+        "en": "Start / pause / resume",
+        "ru": "Старт / пауза / продолжить"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/timer",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false,
+      "operation": "toggle"
+    },
+    {
+      "id": "timer.start",
+      "field": "timer",
+      "title": {
+        "en": "Start or restart",
+        "ru": "Запустить заново"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/timer",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false,
+      "operation": "start"
+    },
+    {
+      "id": "timer.pause",
+      "field": "timer",
+      "title": {
+        "en": "Pause",
+        "ru": "Пауза"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/timer",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false,
+      "operation": "pause"
+    },
+    {
+      "id": "timer.resume",
+      "field": "timer",
+      "title": {
+        "en": "Resume",
+        "ru": "Продолжить"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/timer",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false,
+      "operation": "resume"
+    },
+    {
+      "id": "timer.reset",
+      "field": "timer",
+      "title": {
+        "en": "Reset",
+        "ru": "Сбросить"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/timer",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false,
+      "operation": "reset"
+    },
+    {
+      "id": "http.refresh",
+      "field": "refresh",
+      "title": {
+        "en": "Refresh connected source",
+        "ru": "Обновить источник"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/refresh",
+      "documentation": "../docs/connections.md",
+      "requiresConnection": true
+    },
+    {
+      "id": "history.record",
+      "field": "record",
+      "title": {
+        "en": "Record tap",
+        "ru": "Записать нажатие"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/record",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "history.weigh",
+      "field": "weigh",
+      "title": {
+        "en": "Record weight",
+        "ru": "Записать вес"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/weigh",
+      "documentation": "../docs/time.md",
+      "requiresConnection": true
+    },
+    {
+      "id": "history.undoWeigh",
+      "field": "undoWeigh",
+      "title": {
+        "en": "Undo weight",
+        "ru": "Отменить взвешивание"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/undoWeigh",
+      "documentation": "../docs/time.md",
+      "requiresConnection": false
+    },
+    {
+      "id": "history.selectDay",
+      "field": "selectDay",
+      "title": {
+        "en": "Select day",
+        "ru": "Выбрать день"
+      },
+      "schema": "widget.schema.json#/$defs/action/properties/selectDay",
+      "documentation": "../docs/time.md",
+      "requiresConnection": true
+    }
+  ],
+  "modifiers": [
+    "requires",
+    "message",
+    "recordAmount"
+  ],
+  "timerReadings": [
+    {
+      "id": "elapsed",
+      "title": {
+        "en": "Elapsed seconds",
+        "ru": "Прошло секунд"
+      }
+    },
+    {
+      "id": "remaining",
+      "title": {
+        "en": "Seconds left",
+        "ru": "Осталось секунд"
+      }
+    },
+    {
+      "id": "progress",
+      "title": {
+        "en": "Progress",
+        "ru": "Прогресс"
+      }
+    },
+    {
+      "id": "minuteProgress",
+      "title": {
+        "en": "Minute progress",
+        "ru": "Доля минуты"
+      }
+    },
+    {
+      "id": "elapsedMinutes",
+      "title": {
+        "en": "Full minutes",
+        "ru": "Полных минут"
+      }
+    },
+    {
+      "id": "running",
+      "title": {
+        "en": "Running",
+        "ru": "Запущен"
+      }
+    },
+    {
+      "id": "paused",
+      "title": {
+        "en": "Paused",
+        "ru": "На паузе"
+      }
+    },
+    {
+      "id": "completed",
+      "title": {
+        "en": "Completed",
+        "ru": "Завершён"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "id": "width",
+      "title": {
+        "en": "Width",
+        "ru": "Ширина"
+      }
+    },
+    {
+      "id": "height",
+      "title": {
+        "en": "Height",
+        "ru": "Высота"
+      }
+    },
+    {
+      "id": "size",
+      "title": {
+        "en": "Size",
+        "ru": "Кегль"
+      }
+    },
+    {
+      "id": "padding",
+      "title": {
+        "en": "Padding",
+        "ru": "Отступ"
+      }
+    },
+    {
+      "id": "radius",
+      "title": {
+        "en": "Radius",
+        "ru": "Скругление"
+      }
+    },
+    {
+      "id": "opacity",
+      "title": {
+        "en": "Opacity",
+        "ru": "Непрозрачность"
+      }
+    },
+    {
+      "id": "stroke",
+      "title": {
+        "en": "Stroke",
+        "ru": "Обводка"
+      }
+    },
+    {
+      "id": "tracking",
+      "title": {
+        "en": "Tracking",
+        "ru": "Трекинг"
+      }
+    },
+    {
+      "id": "offsetX",
+      "title": {
+        "en": "OffsetX",
+        "ru": "Сдвиг-X"
+      }
+    },
+    {
+      "id": "offsetY",
+      "title": {
+        "en": "OffsetY",
+        "ru": "Сдвиг-Y"
+      }
+    },
+    {
+      "id": "rotation",
+      "title": {
+        "en": "Rotation",
+        "ru": "Поворот"
+      }
+    },
+    {
+      "id": "positionX",
+      "title": {
+        "en": "PositionX",
+        "ru": "Позиция-X"
+      }
+    },
+    {
+      "id": "positionY",
+      "title": {
+        "en": "PositionY",
+        "ru": "Позиция-Y"
+      }
+    },
+    {
+      "id": "scale",
+      "title": {
+        "en": "Scale",
+        "ru": "Масштаб"
+      }
+    },
+    {
+      "id": "fraction",
+      "title": {
+        "en": "Fraction",
+        "ru": "Доля"
+      }
+    },
+    {
+      "id": "visible",
+      "title": {
+        "en": "Visible",
+        "ru": "Видимость"
+      }
+    },
+    {
+      "id": "frame",
+      "title": {
+        "en": "Frame",
+        "ru": "Кадр"
+      }
+    }
+  ],
+  "components": [
+    "library",
+    "board",
+    "path",
+    "timer",
+    "vstack",
+    "hstack",
+    "zstack",
+    "grid",
+    "text",
+    "link",
+    "symbol",
+    "image",
+    "progress",
+    "gauge",
+    "chart",
+    "rectangle",
+    "roundedRectangle",
+    "circle",
+    "divider",
+    "spacer",
+    "meter",
+    "button",
+    "toggle"
+  ],
+  "sources": [
+    "shortcut",
+    "battery",
+    "eventsToday",
+    "remindersToday",
+    "http",
+    "library"
+  ],
+  "libraries": [
+    "eventCountdown",
+    "eventWeek",
+    "dailyPhoto",
+    "colorHunt",
+    "latestPDF",
+    "recentAudio",
+    "routeClock",
+    "routeMap",
+    "availability"
+  ],
+  "destinations": [
+    "website",
+    "phone",
+    "shortcut"
+  ],
+  "limits": {
+    "bytes": 32768,
+    "depth": 8,
+    "nodes": 64,
+    "timers": 8,
+    "actions": 32
+  }
+}

@@ -1,15 +1,19 @@
 # Widget JSON v1
 
-Use a UTF-8 object with unique keys. See the [schema](../Schemas/widget.schema.json) and [examples](../Examples). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
+Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [examples](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
+
+## Version 0.12 features
+
+See the [bounded action catalog](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/actions.md), [timer readings](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md) and [manual HTTP refresh](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/connections.md). These additions retain schemaVersion 1. Older apps cannot import the new fields.
 
 ## Version 0.11 features
 
-- [Numeric expressions, vector paths and custom button contents](expressions.md)
-- [Timers, action history, weighing and journals](time.md)
-- [Interactive boards](boards.md)
-- [Calendar, travel, photos, audio and PDF libraries](library-sources.md)
-- [Color sampling, portraits and weather controls](family-widgets.md)
-- [Device destinations, CSV, chart layers and provider feeds](connections.md)
+- [Numeric expressions, vector paths and custom button contents](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/expressions.md)
+- [Timers, action history, weighing and journals](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md)
+- [Interactive boards](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/boards.md)
+- [Calendar, travel, photos, audio and PDF libraries](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/library-sources.md)
+- [Color sampling, portraits and weather controls](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/family-widgets.md)
+- [Device destinations, CSV, chart layers and provider feeds](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/connections.md)
 
 ## Document
 
@@ -62,7 +66,7 @@ In WidgetKitty 0.10+, any node can declare a transition. Omit it to preserve the
 
 ## Graphics and placement
 
-See [Orbit](../Examples/orbit.json) for a complete interactive example. Direct children of a zstack can use style.positionX and style.positionY together. Both range from 0 to 1 and locate the element center inside the stack. Give the stack a size for predictable results. Later children draw above earlier ones. Style.rotation turns an element around its center by −360 to 360 degrees. Style.offsetX and style.offsetY then translate it by up to 400 points in either direction without changing sibling layout. Ancestor clipping still applies. Style.scale multiplies the rendered size around the center by 0.1–4 before rotation. Style.imageMode on an image is fit (default) or fill. Use explicit width and height for a cropped fill.
+See [Orbit](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/orbit.json) for a complete interactive example. Direct children of a zstack can use style.positionX and style.positionY together. Both range from 0 to 1 and locate the element center inside the stack. Give the stack a size for predictable results. Later children draw above earlier ones. Style.rotation turns an element around its center by −360 to 360 degrees. Style.offsetX and style.offsetY then translate it by up to 400 points in either direction without changing sibling layout. Ancestor clipping still applies. Style.scale multiplies the rendered size around the center by 0.1–4 before rotation. Style.imageMode on an image is fit (default) or fill. Use explicit width and height for a cropped fill.
 
 Each node may have 1–8 styleCases. The first matching entry overlays its style properties on the base style. All 1–8 conditions in when must match the same state snapshot. Supply both coordinates together and a background alongside a gradient. These rules also apply to inactive cases.
 
@@ -106,7 +110,7 @@ The runtime enforces additional constraints beyond JSON Schema, including calend
 
 ## Author-provided controls and artwork
 
-The optional preferences array has up to 16 unique keys. Each entry contains key, title, type and value. Text fields and choice pickers supply {{option.key}} in text. A choice requires a list of choices. Color values bind using @key in palettes and element colors. Image options select a name from choices in the document's images or sprites and bind with @key in image values or backdrop. Each image dictionary entry maps a short ID to inline base64 PNG or an SVG string. Keep at most 12 images and sprites combined. Use backdropOpacity (0–1) over the palette background. See [Star](../Examples/star.json) for a complete document.
+The optional preferences array has up to 16 unique keys. Each entry contains key, title, type and value. Text fields and choice pickers supply {{option.key}} in text. A choice requires a list of choices. Color values bind using @key in palettes and element colors. Image options select a name from choices in the document's images or sprites and bind with @key in image values or backdrop. Each image dictionary entry maps a short ID to inline base64 PNG or an SVG string. Keep at most 12 images and sprites combined. Use backdropOpacity (0–1) over the palette background. See [Star](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/star.json) for a complete document.
 
 ## Local state and actions
 
@@ -129,7 +133,7 @@ Declare up to 32 actions by ID. An action can add signed integers and set absolu
 }
 ```
 
-This fragment requires the normal v1 metadata. The [complete habits example](../Examples/daily-habits.json) also includes toggles. Templates accept {{state.key}}, {{percent.key}}, {{label.key}}, {{until.key}}, {{age.days}} and {{action.message}}. Until estimates the time a decaying field reaches zero. Age starts at day one on creation. Before the first action, initialMessage is used. Values are substituted once. Any node can have visibleWhen with field, minimum and maximum, inclusive.
+This fragment requires the normal v1 metadata. The [complete habits example](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/daily-habits.json) also includes toggles. Templates accept {{state.key}}, {{percent.key}}, {{label.key}}, {{until.key}}, {{age.days}} and {{action.message}}. Until estimates the time a decaying field reaches zero. Age starts at day one on creation. Before the first action, initialMessage is used. Values are substituted once. Any node can have visibleWhen with field, minimum and maximum, inclusive.
 
 ## Transfer
 
@@ -139,7 +143,7 @@ A single QR contains raw JSON or `WK1:` followed by standard base64 of raw DEFLA
 
 ## Local connections
 
-The optional sources object maps up to eight valid document-style IDs to input declarations. Each needs a label of 1–40 Unicode scalars, a type and a valueType. See [Commute](../Examples/commute.json) and [Today](../Examples/today.json).
+The optional sources object maps up to eight valid document-style IDs to input declarations. Each needs a label of 1–40 Unicode scalars, a type and a valueType. See [Commute](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/commute.json) and [Today](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/today.json).
 
 | type | valueType | Meaning |
 | --- | --- | --- |
@@ -147,7 +151,7 @@ The optional sources object maps up to eight valid document-style IDs to input d
 | eventsToday | number | Events overlapping the local day across accessible calendars |
 | remindersToday | number | Incomplete reminders due today across accessible lists |
 | battery | number | Last sampled battery percentage, 0 to 100 |
-| library | text | [Device libraries](library-sources.md) expose typed content through a library node keyed by source ID. |
+| library | text | [Device libraries](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/library-sources.md) expose typed content through a library node keyed by source ID. |
 
 Only text nodes accept `{{sources.minutes}}` and `{{updated.minutes}}` for a declared key such as minutes. The second token shows a localized timestamp. Missing values and previous-day counts render as an em dash. Shortcuts accepts up to 256 UTF-8 bytes before trimming. Text must be nonempty without control characters. Numbers accept an optional minus, 1–12 digits and up to eight fractional digits after a dot or comma. Boolean values use lowercase true or false. Dates use YYYY-MM-DD. Tokens in input values remain literal.
 
@@ -155,7 +159,7 @@ A layout never grants access by itself. Each connection is local to the saved la
 
 ## HTTPS JSON sources
 
-Up to four of the eight sources can have type `http`. See [Swift Stars](../Examples/swift-stars.json). A request is required for this type and forbidden on all others.
+Up to four of the eight sources can have type `http`. See [Swift Stars](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/swift-stars.json). A request is required for this type and forbidden on all others.
 
 | Request property | Contract |
 | --- | --- |
@@ -172,7 +176,7 @@ URLs including query strings are public parts of exports. Never put credentials 
 
 ## Numeric series, rows and formatting
 
-See [Tyumen Forecast](../Examples/tyumen.json). One HTTP number source can select an array. This requires an explicit request.series declaration. The host shows the selected fields before approval. Changing the projection requires a new grant.
+See [Tyumen Forecast](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/tyumen.json). One HTTP number source can select an array. This requires an explicit request.series declaration. The host shows the selected fields before approval. Changing the projection requires a new grant.
 
 ```json
 {

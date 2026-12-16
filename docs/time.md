@@ -1,6 +1,6 @@
 # Timers, local records and random choices
 
-A timer node uses a named local countdown. Declare a unique start action for each key. The key starts with a lowercase ASCII letter and contains up to 32 ASCII letters, digits or underscores. A layout supports eight timers. Only start accepts seconds, an integer from 1 through 86400.
+A timer node uses a named local countdown. Declare exactly one duration per key on start or toggle. The key starts with a lowercase ASCII letter and contains up to 32 ASCII letters, digits or underscores. A layout supports eight timers. Start requires seconds, an integer from 1 through 86400. Toggle takes seconds only if it declares the duration. All other operations omit seconds.
 
 ```json
 {
@@ -15,6 +15,21 @@ A timer node uses a named local countdown. Declare a unique start action for eac
 ```
 
 Start always restarts the full duration. Pause freezes the remaining time. Resume sets a new deadline. Reset returns to the idle display at full duration. An expired timer reads zero. Timer text uses a SwiftUI date interval on the Home Screen, so updating the digits requires no per-second requests. There is no alarm, automatic action or guaranteed redraw of surrounding controls at expiry.
+
+### Timer readings in 0.12
+
+Use {"timer":"rest","reading":"progress"} as a numeric expression in bindings, metrics, path coordinates or paint cases. Reading identifiers are case-sensitive. Each timer needs its own declared duration.
+
+| Reading | Meaning |
+| --- | --- |
+| remaining | Whole seconds left, rounded up |
+| elapsed | Duration minus remaining |
+| elapsedMinutes | Whole minutes elapsed |
+| progress | Elapsed divided by duration, 0 to 1 |
+| minuteProgress | Seconds into this minute divided by 60, resets on minute boundaries and reaches 1 at completion |
+| running, paused, completed | Numeric flags, each 0 or 1. All zero when idle |
+
+Toggle starts an idle or expired timer, pauses a running one and resumes a paused one. Reset clears the flags and restores the original duration. Use [the timer recipe](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/timer.md) for a complete two-button example. An active interactive app preview samples once per second. Home Screen timer digits and a progress node directly bound to total progress use system time views. Other bindings depend on timeline entries. Decorative minute effects may skip phases or whole minutes.
 
 A condition can use the reserved field `$hour` with integer bounds 0–23. The token `{{date.hour}}` displays the local hour. Split an overnight range into two conditions inside visibleAny. Hourly scenes follow the timeline, which iOS may defer.
 

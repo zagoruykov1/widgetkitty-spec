@@ -8,6 +8,7 @@ Use one of these forms for each operand.
 
 | Object | Result |
 | --- | --- |
+| `{"timer":"focus","reading":"minuteProgress"}` | [Timer readings](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md) in seconds, fractions or flags |
 | `{"constant":3.5}` | A finite literal |
 | `{"state":"cups"}` | A declared state field including decay and reset |
 | `{"clock":"hour"}` | Local hour 0–23. Also minute, weekday, day, month or yearProgress. Weekday follows Calendar.current. Year progress is a fraction. |
@@ -60,4 +61,4 @@ A path node strokes an array named path with 2–32 commands. Start with M. Each
 
 A button may include one child, including a stack. Give the button a value for its accessible name. Nested interactions are forbidden. A button requires one local action or one named destination. A link may declare a destination. These IDs contain no URLs. Imported documents cannot grant access to external targets.
 
-See fixtures [072](../Examples/advanced/072.json), [092](../Examples/advanced/092.json) and [095](../Examples/advanced/095.json) for the budget indicator, recipe scaling and adjustable profile.
+See fixtures [072](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/advanced/072.json), [092](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/advanced/092.json) and [095](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/advanced/095.json) for the budget indicator, recipe scaling and adjustable profile.

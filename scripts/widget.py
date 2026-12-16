@@ -102,6 +102,25 @@ def check(obj):
             if len(raw) > 16384 or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("Invalid PNG")
     slots = set(obj.get("images", {})) | set(obj.get("sprites", {}))
+    actions = obj.get("actions", {})
+    timers = [a["timer"] for a in actions.values() if "timer" in a]
+    declared = [timer["key"] for timer in timers if "seconds" in timer]
+    if len(declared) > 8 or len(set(declared)) != len(declared) or any(t["key"] not in declared for t in timers):
+        raise ValueError("Declare one duration per timer, up to eight timers")
+    for key, rule in actions.items():
+        if "refresh" in rule and obj.get("sources", {}).get(rule["refresh"]["source"], {}).get("type") != "http":
+            raise ValueError(f"actions.{key}.refresh requires a declared HTTP source")
+
+    def check_timer_inputs(value):
+        if isinstance(value, dict):
+            if "reading" in value and value.get("timer") not in declared:
+                raise ValueError("Timer reading requires a declared duration")
+            for child in value.values():
+                check_timer_inputs(child)
+        elif isinstance(value, list):
+            for child in value:
+                check_timer_inputs(child)
+
     count = 0
 
     def visit(node, depth, multiplier):
@@ -109,7 +128,9 @@ def check(obj):
         count += multiplier
         if depth > 8 or count > 64:
             raise ValueError("Maximum eight levels and 64 expanded nodes")
-        if "action" in node and node["action"] not in obj.get("actions", {}):
+        if node["type"] == "timer" and node["value"] not in declared:
+            raise ValueError("Timer node requires a declared duration")
+        if "action" in node and node["action"] not in actions:
             raise ValueError("Undefined action")
         if node["type"] == "image" and NAME.fullmatch(node["value"]) and node["value"] not in slots:
             raise ValueError("Undefined image")
@@ -118,6 +139,7 @@ def check(obj):
 
     for key in ["layout", "mediumLayout", "largeLayout", "extraLargeLayout"]:
         if key in obj:
+            check_timer_inputs(obj[key])
             visit(obj[key], 1, 1)
 
 

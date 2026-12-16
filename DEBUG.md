@@ -12,7 +12,7 @@ uv run --no-project --script scripts/widget.py --portable unpack my-widget.widge
 uv run --no-project --script scripts/widget.py --portable qr my-widget.widgetkitty codes
 ```
 
-Portable checks cover the schema and selected resource and reference limits. Import into the iPhone app to check the native parser, rendering and actions. An unpacked folder contains widget.json without images and assets/ with named PNG and SVG files. Packing resolves asset names. Repacking can change formatting. Keep the original JSON for edits.
+Portable checks cover the schema and selected resource and reference limits including timer declarations, readings and HTTP refresh targets. Import into the iPhone app to check the native parser, rendering and actions. An unpacked folder contains widget.json without images and assets/ with named PNG and SVG files. Packing resolves asset names. Repacking can change formatting. Keep the original JSON for edits.
 
 For file transfer, use Import Widget File. To transfer via QR, scan each numbered page in one session. Review data connections before enabling them.
 

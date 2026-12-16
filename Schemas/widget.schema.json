@@ -460,10 +460,10 @@
         "limit": {"type": "integer", "minimum": 1, "maximum": 8}
       }
     },
-    "expression": {"oneOf":[{"type":"object","additionalProperties":false,"properties":{"constant":{"type":"number","minimum":-1000000000000,"maximum":1000000000000}},"required":["constant"]},{"type":"object","additionalProperties":false,"properties":{"state":{"type":"string","pattern":"^(?:[a-z][a-zA-Z0-9_]{0,31}|[$]week[.][a-z0-9][a-z0-9-]{0,63})$"}},"required":["state"]},{"type":"object","additionalProperties":false,"properties":{"item":{"const":true}},"required":["item"]},{"type":"object","additionalProperties":false,"properties":{"clock":{"enum":["hour","minute","weekday","day","month","yearProgress"]}},"required":["clock"]},{"type":"object","additionalProperties":false,"properties":{"source":{"$ref":"#/$defs/reference"},"operation":{"enum":["first","last","min","max","sum","mean","delta","change"]},"index":{"type":"integer","minimum":0,"maximum":47},"matchRow":{"const":true}},"required":["source"],"maxProperties":2},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["floor","ceil","round","abs"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":1,"maxItems":1}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["add","sub","mul","div","min","max","lt","lte","eq","gt","gte","and","or","coalesce"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":2,"maxItems":2}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["if"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":3,"maxItems":3}},"required":["op","args"]}]},
+    "expression": {"oneOf":[{"type":"object","additionalProperties":false,"properties":{"timer":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"reading":{"enum":["elapsed","remaining","progress","minuteProgress","elapsedMinutes","running","paused","completed"]}},"required":["timer","reading"]},{"type":"object","additionalProperties":false,"properties":{"constant":{"type":"number","minimum":-1000000000000,"maximum":1000000000000}},"required":["constant"]},{"type":"object","additionalProperties":false,"properties":{"state":{"type":"string","pattern":"^(?:[a-z][a-zA-Z0-9_]{0,31}|[$]week[.][a-z0-9][a-z0-9-]{0,63})$"}},"required":["state"]},{"type":"object","additionalProperties":false,"properties":{"item":{"const":true}},"required":["item"]},{"type":"object","additionalProperties":false,"properties":{"clock":{"enum":["hour","minute","weekday","day","month","yearProgress"]}},"required":["clock"]},{"type":"object","additionalProperties":false,"properties":{"source":{"$ref":"#/$defs/reference"},"operation":{"enum":["first","last","min","max","sum","mean","delta","change"]},"index":{"type":"integer","minimum":0,"maximum":47},"matchRow":{"const":true}},"required":["source"],"maxProperties":2},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["floor","ceil","round","abs"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":1,"maxItems":1}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["add","sub","mul","div","min","max","lt","lte","eq","gt","gte","and","or","coalesce"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":2,"maxItems":2}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["if"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":3,"maxItems":3}},"required":["op","args"]}]},
     "bindings": {"type":"object","minProperties":1,"maxProperties":12,"propertyNames":{"enum":["width","height","size","padding","radius","opacity","stroke","tracking","offsetX","offsetY","rotation","positionX","positionY","scale","fraction","visible","frame"]},"additionalProperties":{"$ref":"#/$defs/expression"}},
     "paintCases": {"type":"array","minItems":1,"maxItems":8,"items":{"type":"object","additionalProperties":false,"properties":{"when":{"$ref":"#/$defs/expression"},"color":{"$ref":"#/$defs/paint"},"background":{"$ref":"#/$defs/paint"},"border":{"$ref":"#/$defs/paint"}},"required":["when"],"minProperties":2}},
-    "timerAction": {"type":"object","additionalProperties":false,"properties":{"key":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"operation":{"enum":["start","pause","resume","reset"]},"seconds":{"type":"integer","minimum":1,"maximum":86400}},"required":["key","operation"],"if":{"properties":{"operation":{"const":"start"}}},"then":{"required":["seconds"]},"else":{"not":{"required":["seconds"]}}},
+    "timerAction": {"type":"object","additionalProperties":false,"properties":{"key":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"operation":{"enum":["start","pause","resume","reset","toggle"]},"seconds":{"type":"integer","minimum":1,"maximum":86400}},"required":["key","operation"],"if":{"properties":{"operation":{"const":"start"}}},"then":{"required":["seconds"]},"else":{"if":{"properties":{"operation":{"const":"toggle"}}},"else":{"not":{"required":["seconds"]}}}},
     "metric": {
       "type": "object", "additionalProperties": false,
       "properties": {
@@ -888,6 +888,7 @@
             "destination": {"$ref":"#/$defs/reference"},
             "children": {"type":"array","minItems":1,"maxItems":1,"items":{"$ref":"#/$defs/node"}},
             "action": {
+      "dependentSchemas": {"recordAmount":{"required":["record"],"properties":{"record":{"const":true}}}},
               "type": "string",
               "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
             },
@@ -917,7 +918,6 @@
     "condition": {
       "type": "object",
       "additionalProperties": false,
-      "dependentSchemas": {"recordAmount":{"required":["record"],"properties":{"record":{"const":true}}}},
       "properties": {
         "field": {
           "type": "string",
@@ -1023,11 +1023,16 @@
       ]
     },
     "action": {
+      "dependentSchemas": {"recordAmount":{"required":["record"],"properties":{"record":{"const":true}}}},
       "type": "object",
+      "if": {"required":["refresh"]},
+      "then": {"maxProperties":1},
+      "else": {"anyOf":[{"required":["set"]},{"required":["add"]},{"required":["toggle"]},{"required":["cycle"]},{"required":["timer"]},{"required":["shuffle"]},{"required":["random"]},{"required":["record"],"properties":{"record":{"const":true}}},{"required":["weigh"]},{"required":["undoWeigh"]},{"required":["selectDay"]}]},
       "additionalProperties": false,
       "properties": {
         "requires": {"$ref": "#/$defs/conditions"},
         "timer": {"$ref":"#/$defs/timerAction"},
+        "refresh": {"type":"object","additionalProperties":false,"required":["source"],"properties":{"source":{"$ref":"#/$defs/reference"}}},
         "shuffle": {"type":"array","uniqueItems":true,"minItems":2,"maxItems":12,"items":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"}},
         "record": {"type":"boolean"},
         "weigh": {"type":"object","additionalProperties":false,"required":["source","tare"],"properties":{"source":{"$ref":"#/$defs/reference"},"tare":{"type":"number","minimum":0,"maximum":1000000}}},

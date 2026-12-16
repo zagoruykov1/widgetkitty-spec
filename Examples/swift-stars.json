@@ -4,6 +4,7 @@
   "name": "Swift Stars",
   "description": "GitHub stars for Swift. Enable the public API in Connections.",
   "supportedFamilies": ["small", "medium", "large"],
+  "actions": {"reload":{"refresh":{"source":"stars"}}},
   "sources": {
     "stars": {
       "label": "GitHub stars",
@@ -22,7 +23,8 @@
     "children": [
       {"type":"hstack","children":[
         {"type":"symbol","value":"swift","style":{"color":"accent","size":21}},
-        {"type":"text","value":"Swift","font":"headline"}
+        {"type":"text","value":"Swift","font":"headline"},
+        {"type":"button","value":"↻","action":"reload","style":{"width":36,"height":30,"radius":15,"background":"accent","color":"black","size":20}}
       ]},
       {"type":"spacer"},
       {"type":"hstack","children":[
