@@ -22,6 +22,7 @@ Read the matching recipe and linked contract before writing JSON. If browsing fa
 
 - Start with the [action catalog](docs/actions.md). Match each requested tap to a real operation. Check the [machine-readable inventory](Schemas/capabilities.json) and [schema](Schemas/widget.schema.json) for exact fields.
 - Expose only useful [personalization fields](docs/widget-spec.md#personalization-on-iphone) with controls and preferences. Use integer preferences for adjustable minutes and bind the same key to the timer and goal. These fields require 0.12 build 15 or newer.
+- Use [Pomodoro](Examples/pomodoro.json) as the tested reference for Small and Medium. Trace the same timer key through the digits, image motion and both controls. Keep the illustration readable without motion. Include only settings the user needs.
 - For continuous image changes, read [image masks](docs/recipes/motion.md). Use progressMask for a session sweep or frameAnimation with the bite preset for a minute loop. Confirm the timer, fallback and constraints. Never invent presets or promise a frame rate.
 - For time, countdowns and changing art use the [timer recipe](docs/recipes/timer.md) and [timer readings](docs/time.md).
 - For counters, toggles, pets and games use [local interactions](docs/recipes/interaction.md), [expressions](docs/expressions.md) and [board controls](docs/boards.md).
@@ -40,7 +41,7 @@ Tell the user to copy the JSON into WidgetKitty → + → Paste, review the prev
 
 ## Round-trip editing
 
-If asked to work in the open WidgetKitty web editor, use that tab. Select JSON (#mode-json), read the Widget JSON textbox (#widget-json) and retain a backup. Fill the textbox with the complete revised object. Check #validation for data-valid="true" and inspect #live-preview at each supported size. In Visual mode, layer buttons expose data-path JSON pointers. The page links to editor-guide.md. Leave the draft for review. If the page is inaccessible, ask for the original JSON and return the revision for manual paste. Never guess a deployment URL or put widget source in a link.
+If asked to work in the open WidgetKitty web editor (beta), use that tab. Select JSON (#mode-json), read the Widget JSON textbox (#widget-json) and retain a backup. Fill the textbox with the complete revised object. Check #validation for data-valid="true" and inspect #live-preview at each supported size. In Visual mode, layer buttons expose data-path JSON pointers. Follow the [editor controls](editor-guide.md). Leave the draft for review. If the page is inaccessible, ask for the original JSON and return the revision for manual paste. Never guess a deployment URL or put widget source in a link.
 
 Return a full revised document each time. Keep stable IDs, preference keys, state and action names, source IDs, assets, family overrides and unaffected style choices. Keep settings editable through preferences. Explain any necessary breaking change before making it. Never serialize runtime state, grants or cached responses into source.
 

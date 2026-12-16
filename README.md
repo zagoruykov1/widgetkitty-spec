@@ -10,11 +10,13 @@ Create an interactive iPhone Home Screen widget in a conversation with your pref
 4. Copy just the JSON into WidgetKitty → + → Paste. Review it and tap Add to My Widgets. Connect data sources only if you trust them.
 5. Add WidgetKitty to the Home Screen, choose a size, then use Edit Widget → Layout to select your saved widget.
 
-Keep your JSON. To change it, send the original document and your request back to the agent. Importing the same ID creates a copy. In the web gallery choose Open editor → JSON and paste the document. Use Visual to drag layers and change styles. Download the result before closing the tab. See [agent controls](editor-guide.md).
+Keep your JSON. To change it, send the original document and your request back to the agent. Importing the same ID creates a copy. In the web gallery choose Open editor (beta) → JSON and paste the document. Use Visual to drag layers and change styles. Download the result before closing the tab. See [agent controls](editor-guide.md).
 
 ## Actions and bindings
 
-Try [Pomodoro](Examples/pomodoro.json) for a two-button timer or [Swift Stars](Examples/swift-stars.json) for a connected read. In the web editor select a button, open Actions and choose or create a rule. Select a visual layer and open Bindings to connect a property to a timer, state or connected reading. Use Try it to test the result. See the [catalog](docs/actions.md), [timer recipe](docs/recipes/timer.md) and [checklist](docs/checklist.md).
+[Pomodoro](Examples/pomodoro.json) is the reference widget tested on iPhone 11 Pro with WidgetKitty 0.13. Its Small and Medium layouts share one timer, two buttons, an adjustable duration and seven colors. See [Frame Animation and Progress Mask](docs/recipes/motion.md) for the repeating bite and a full-session sweep. WidgetKit may skip frames.
+
+Try [Swift Stars](Examples/swift-stars.json) for a connected read. In the web editor select a button, open Actions and choose or create a rule. Select a visual layer and open Bindings to connect a property to a timer, state or connected reading. Use Try it to test the result. See the [catalog](docs/actions.md), [timer recipe](docs/recipes/timer.md) and [checklist](docs/checklist.md).
 
 ## Reference
 

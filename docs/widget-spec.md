@@ -1,6 +1,6 @@
 # Widget JSON v1
 
-Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [examples](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
+Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [reference example](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
 
 ## Version 0.13 image motion
 

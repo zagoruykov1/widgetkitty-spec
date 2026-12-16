@@ -39,7 +39,7 @@ Use two aligned copies of the same art in a ZStack. Tint the base for the unfill
 
 ## Frame Animation
 
-Use [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) as the complete example. A single SVG stays in place. A scalloped edge crosses it for 57 seconds, then a circular opening reveals the next image from the center. A whole-minute session ends on a fresh illustration. Prefer a duration in whole minutes for this preset. For custom character movement, explain that the current preset library only provides bite. Ask before substituting it.
+Use [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) as the reference tested on iPhone 11 Pro with 0.13 build 17. A single SVG stays in place. A scalloped edge crosses it for 57 seconds, then a circular opening reveals the next image from the center. A whole-minute session ends on a fresh illustration. Prefer a duration in whole minutes for this preset. For custom character movement, explain that the current preset library only provides bite. Ask before substituting it.
 
 The frame clock starts at play and retains its fractional position on pause. Resume continues from there. Restart returns to the beginning. Keep the timer and accessible controls outside the mask. Verify idle, play, pause around 15 seconds, resume, 57–60 seconds, completion and restart. Recheck the second size. Test fill at half time and drain at zero remaining.
 
