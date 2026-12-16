@@ -223,11 +223,15 @@ Every node has type and optional style. All dimensions use points.
 | text | Single-line template value up to 180 scalars. Optional font is body, caption, headline, title, largeTitle or footnote. Set style.lines to allow wrapping. |
 | symbol | SF Symbol name as value. Check availability on the target OS. |
 | image | An artwork ID, @image preference or inline base64 PNG as value. Maximum 16 KiB decoded and 512 × 512 pixels. Provide width and height for predictable sizing. |
+| timer | The value is a [declared countdown key](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md). For timed artwork, bind [image motion](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md) to the same key. |
+| path | Use 2–32 [vector commands](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/expressions.md#interactive-graphics) in path, beginning with M. |
+| board | Pass a [board definition](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/boards.md) with its rule set and dimensions. |
+| library | Set value to a declared [library source](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/library-sources.md) ID. The user grants access on iPhone. |
 | spacer, divider | Flexible space or horizontal rule. |
 | circle, rectangle, roundedRectangle | Filled shapes. Use explicit dimensions in stacks. |
 | progress, gauge, meter | String value from "0" to "1" with up to six decimal places or "{{date.yearProgress}}". A state token uses current value divided by maximum. Meter accepts 2–20 segments (default 5). |
 | chart | A sparkline from 2–48 static points between zero and one, or a numeric series ID. |
-| button, toggle | A label template in value and an action ID in action. Toggle requires a toggle rule. |
+| button, toggle | Set value to a label and action to a rule ID. A button can use a named destination instead and can contain one noninteractive child. Toggle requires a toggle rule. |
 | link | A text template that opens this layout in WidgetKitty. No imported destination URL. |
 
 ## Style

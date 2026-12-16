@@ -101,7 +101,14 @@ def check(obj):
             raw = base64.b64decode(value, validate=True)
             if len(raw) > 16384 or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise ValueError("Invalid PNG")
-    slots = set(obj.get("images", {})) | set(obj.get("sprites", {}))
+    images, sprites = obj.get("images", {}), obj.get("sprites", {})
+    slots = images.keys() | sprites.keys()
+    if len(slots) > 12 or images.keys() & sprites.keys():
+        raise ValueError("Use up to 12 distinct image and sprite IDs")
+    for sprite in sprites.values():
+        field = obj.get("state", {}).get(sprite["field"])
+        if not field or len(sprite["frames"]) != field["maximum"] + 1 or any(k not in images for k in sprite["frames"]):
+            raise ValueError("Provide one image per sprite state, including zero")
     actions = obj.get("actions", {})
     timers = [a["timer"] for a in actions.values() if "timer" in a]
     options = {p["key"]: p for p in obj.get("preferences", [])}
@@ -112,6 +119,20 @@ def check(obj):
             low, high = option["minimum"], option["maximum"]
             if high - low > 1439 or not low <= int(option["value"]) <= high:
                 raise ValueError("Invalid integer preference range or value")
+        if option["type"] in ("choice", "image") and option["value"] not in option["choices"]:
+            raise ValueError("Preference value must be one of its choices")
+        if option["type"] == "image" and not slots.issuperset(option["choices"]):
+            raise ValueError("Undefined artwork in image choices")
+
+    def check_artwork(key):
+        if key.startswith("@"):
+            if options.get(key[1:], {}).get("type") != "image":
+                raise ValueError("Undefined image preference")
+        elif key not in slots:
+            raise ValueError("Undefined artwork")
+
+    if "backdrop" in obj:
+        check_artwork(obj["backdrop"])
     for timer in timers:
         if "minutesOption" in timer:
             opt = options.get(timer["minutesOption"], {})
@@ -149,8 +170,8 @@ def check(obj):
             raise ValueError("Timer node requires a declared duration")
         if "action" in node and node["action"] not in actions:
             raise ValueError("Undefined action")
-        if node["type"] == "image" and NAME.fullmatch(node["value"]) and node["value"] not in slots:
-            raise ValueError("Undefined image")
+        if node["type"] == "image" and not node["value"].startswith("iVBORw0KGgo"):
+            check_artwork(node["value"])
         for child in node.get("children", []):
             visit(child, depth + 1, multiplier * node.get("rows", {}).get("limit", 1))
 
