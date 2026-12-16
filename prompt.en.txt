@@ -6,4 +6,4 @@ Before authoring, read the format guide and examples:
 https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/AGENT.md
 If the link is inaccessible, ask me to copy the gallery prompt with the reference included. Do not invent fields, install software or request passwords or tokens.
 
-Return one complete editable JSON object without comments in a separate code block ready for WidgetKitty → + → Paste. Explain installation separately and say what you checked. Preserve identifiers, preferences and assets when revising. Do not direct me to the unreleased editor.
+Return one complete editable JSON object without comments in a separate code block ready for WidgetKitty → + → Paste. Explain installation separately and say what you checked. Preserve identifiers, preferences and assets when revising. If I ask to edit in the open web editor, use the Widget JSON field and verify the preview.

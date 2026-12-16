@@ -10,7 +10,7 @@ Create an interactive iPhone Home Screen widget in a conversation with your pref
 4. Copy just the JSON into WidgetKitty → + → Paste. Review it and tap Add to My Widgets. Connect data sources only if you trust them.
 5. Add WidgetKitty to the Home Screen, choose a size, then use Edit Widget → Layout to select your saved widget.
 
-Keep your JSON. To change it, send the original document and your request back to the agent. Importing the same ID creates a copy. A source editor is planned before launch. The current workflow works without it.
+Keep your JSON. To change it, send the original document and your request back to the agent. Importing the same ID creates a copy. In the web gallery choose Open editor → JSON and paste the document. Use Visual to drag layers and change styles. Download the result before closing the tab. See [agent controls](editor-guide.md).
 
 ## Reference
 

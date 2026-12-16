@@ -40,7 +40,7 @@ Tell the user to copy the JSON into WidgetKitty → + → Paste, review the prev
 
 ## Round-trip editing
 
-The source editor is planned before launch and is currently unavailable. Do not direct anyone to a live editor or invent an editor URL, metadata field or save operation. Today the user can retain the JSON and paste it back into a conversation for revisions. When a real editor is available, use its documented import path and preserve the same source contract.
+If asked to work in the open WidgetKitty web editor, use that tab. Select JSON (#mode-json), read the Widget JSON textbox (#widget-json) and retain a backup. Fill the textbox with the complete revised object. Check #validation for data-valid="true" and inspect #live-preview at each supported size. In Visual mode, layer buttons expose data-path JSON pointers. The page links to editor-guide.md. Leave the draft for review. If the page is inaccessible, ask for the original JSON and return the revision for manual paste. Never guess a deployment URL or put widget source in a link.
 
 Return a full revised document each time. Keep stable IDs, preference keys, state and action names, source IDs, assets, family overrides and unaffected style choices. Keep settings editable through preferences. Explain any necessary breaking change before making it. Never serialize runtime state, grants or cached responses into source.
 
