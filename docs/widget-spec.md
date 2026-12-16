@@ -2,6 +2,10 @@
 
 Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [examples](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
 
+## Version 0.13 image motion
+
+Use [Progress Mask and Frame Animation](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md) on image nodes only. The optional motion object follows [imageMotion](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json#/$defs/imageMotion). Each layout permits four expanded masks. Each reference must resolve to a declared timer. UI updates are estimates. Version 1 documents without motion keep their existing behavior.
+
 ## Version 0.12 features
 
 See the [bounded action catalog](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/actions.md), [timer readings](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md) and [manual HTTP refresh](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/connections.md). These additions retain schemaVersion 1. Older apps cannot import the new fields.

@@ -483,6 +483,29 @@
       "then": {"required": ["currency"]},
       "else": {"not": {"required": ["currency"]}}
     },
+    "imageMotion": {
+      "type": "object",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "frameAnimation"},
+            "timer": {"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},
+            "preset": {"const":"bite"}
+          },
+          "required": ["type","timer","preset"]
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const":"progressMask"},
+            "timer": {"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},
+            "direction": {"enum":["fill","drain"]}
+          },
+          "required": ["type","timer","direction"]
+        }
+      ]
+    },
     "node": {
       "oneOf": [
         {
@@ -707,6 +730,7 @@
                 "image"
               ]
             },
+            "motion": {"$ref":"#/$defs/imageMotion"},
             "style": {
               "$ref": "#/$defs/style"
             },

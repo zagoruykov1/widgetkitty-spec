@@ -27,4 +27,4 @@ In WidgetKitty 0.12 build 15 or later, include these top-level fields for a user
 
 Use `{{metric.value}}/{{option.duration}}` with elapsedMinutes. Verify 1, 25 and 60 minutes including restart and completion. Choose a fixed seconds declaration when the duration must stay locked.
 
-See [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) for an adjustable clock defaulting to 30 minutes with four bites per minute, an illustrated completion state and a restart control.
+See [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) for a configurable 30-minute default, [Frame Animation](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md) and separate Small and Medium layouts. Its artwork is independent of the visible timer. The counter is optional.

@@ -1,6 +1,6 @@
 # WidgetKitty JSON v1
 
-Create an interactive iPhone Home Screen widget in a conversation with your preferred AI agent. You need WidgetKitty 0.12 or later on iPhone to import it. No skill installation, developer account or local build is required to author a widget.
+Create an interactive iPhone Home Screen widget in a conversation with your preferred AI agent. You need WidgetKitty 0.13 or later on iPhone to import it. No skill installation, developer account or local build is required to author a widget.
 
 ## Start here
 

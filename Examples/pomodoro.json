@@ -2,29 +2,77 @@
   "schemaVersion": 1,
   "id": "pomodoro",
   "name": "Pomodoro",
-  "description": "Choose your focus duration. Eat one tomato each minute. Restart begins a fresh session immediately.",
+  "description": "Choose a focus session and your colors. A fresh tomato appears every minute. Pause freezes the bite. Restart starts a full session.",
   "supportedFamilies": [
     "small",
     "medium"
   ],
-  "inset": 6,
+  "inset": 5,
   "light": {
-    "background": "#380D17",
-    "foreground": "#FFF1D8",
-    "secondary": "#FF9B86",
-    "accent": "#F93931"
+    "background": "@sky",
+    "gradient": "@shade",
+    "direction": "down",
+    "foreground": "@clock",
+    "secondary": "@restart",
+    "accent": "@fruit"
   },
   "images": {
-    "tomato": "<svg viewBox='0 0 100 100'><ellipse cx='50' cy='91' rx='32' ry='5' fill='#220711'/><path fill='#C6102E' d='M50 25 C0 6 -12 90 45 93 C107 99 104 8 50 25 Z'/><path fill='#FF4035' d='M50 25 C4 7 -8 75 40 84 C87 94 109 11 50 25 Z'/><ellipse cx='42' cy='51' rx='30' ry='26' fill='#FF563A'/><path fill='#FFB17C' d='M18 48 Q22 32 35 33 Q40 37 33 40 Q28 41 24 50 Q19 54 18 48 Z'/><circle cx='20' cy='57' r='3' fill='#FFCC96'/><path fill='#167348' d='M50 23 Q34 12 23 22 L41 26 Q32 29 32 36 L51 29 L66 39 L62 28 L81 27 Q70 17 58 22 Z'/><path fill='#A3DF59' d='M47 22 Q37 11 23 19 L42 24 L33 33 L51 26 L64 35 L60 24 L78 24 Q68 16 54 21 Q53 13 61 8 L55 4 Q46 10 47 22 Z'/><ellipse cx='41' cy='55' rx='3.7' ry='5.3' fill='#380D17'/><ellipse cx='67' cy='55' rx='3.7' ry='5.3' fill='#380D17'/><path fill='#380D17' d='M47 61 Q54 64 61 61 Q55 76 47 61 Z'/><ellipse cx='34' cy='63' rx='5' ry='3' fill='#FF9482'/><ellipse cx='74' cy='63' rx='5' ry='3' fill='#FF9482'/></svg>",
-    "done": "<svg viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='#A3DF59'/><path fill='#380D17' d='M22 51 L31 42 L44 56 L69 29 L78 38 L44 74 Z'/></svg>",
-    "bite1": "<svg viewBox='0 0 100 100'><path fill='#380D17' d='M92 0 L100 0 L100 100 L92 100 Q69 88 92 75 Q80 63 92 50 Q80 38 92 25 Q80 13 92 0 Z'/></svg>",
-    "bite2": "<svg viewBox='0 0 100 100'><path fill='#380D17' d='M75 0 L100 0 L100 100 L75 100 Q63 88 75 75 Q52 63 75 50 Q63 38 75 25 Q63 13 75 0 Z'/></svg>",
-    "bite3": "<svg viewBox='0 0 100 100'><path fill='#380D17' d='M56 0 L100 0 L100 100 L56 100 Q44 88 56 75 Q44 63 56 50 Q33 38 56 25 Q44 13 56 0 Z'/></svg>",
-    "bite4": "<svg viewBox='0 0 100 100'><path fill='#380D17' d='M35 0 L100 0 L100 100 L35 100 Q23 88 35 75 Q23 63 35 50 Q23 38 35 25 Q12 13 35 0 Z'/></svg>"
+    "tomato": "<svg viewBox='0 0 100 100'><ellipse cx='50' cy='91' rx='32' ry='5' fill='#220914'/><path fill='#9E2038' d='M50 25 C0 6 -12 90 45 93 C107 99 104 8 50 25 Z'/><path fill='currentColor' d='M50 25 C4 7 -8 75 40 84 C87 94 109 11 50 25 Z'/><ellipse cx='42' cy='51' rx='30' ry='26' fill='currentColor'/><path fill='#FFB17C' d='M18 48 Q22 32 35 33 Q40 37 33 40 Q28 41 24 50 Q19 54 18 48 Z'/><circle cx='20' cy='57' r='3' fill='#FFCC96'/><path fill='#167348' d='M50 23 Q34 12 23 22 L41 26 Q32 29 32 36 L51 29 L66 39 L62 28 L81 27 Q70 17 58 22 Z'/><path fill='#A3DF59' d='M47 22 Q37 11 23 19 L42 24 L33 33 L51 26 L64 35 L60 24 L78 24 Q68 16 54 21 Q53 13 61 8 L55 4 Q46 10 47 22 Z'/><ellipse cx='41' cy='55' rx='3.7' ry='5.3' fill='#380D17'/><ellipse cx='67' cy='55' rx='3.7' ry='5.3' fill='#380D17'/><path fill='#380D17' d='M47 61 Q54 64 61 61 Q55 76 47 61 Z'/><ellipse cx='34' cy='63' rx='5' ry='3' fill='#FF9482'/><ellipse cx='74' cy='63' rx='5' ry='3' fill='#FF9482'/><circle cx='40' cy='53' r='1.5' fill='#FFFFFF'/><circle cx='66' cy='53' r='1.5' fill='#FFFFFF'/><path fill='#FF9391' d='M50 65 Q54 62 58 65 Q54 69 50 65 Z'/></svg>"
   },
-  "controls": ["name"],
+  "controls": [
+    "name"
+  ],
   "preferences": [
-    {"key": "duration", "title": "Session length (min)", "type": "integer", "minimum": 1, "maximum": 60, "value": "30"}
+    {
+      "key": "duration",
+      "title": "Session length (min)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 60,
+      "value": "30"
+    },
+    {
+      "key": "fruit",
+      "title": "Tomato",
+      "type": "color",
+      "value": "#FF4735"
+    },
+    {
+      "key": "clock",
+      "title": "Timer digits",
+      "type": "color",
+      "value": "#FFF2DC"
+    },
+    {
+      "key": "sky",
+      "title": "Background · top",
+      "type": "color",
+      "value": "#501326"
+    },
+    {
+      "key": "shade",
+      "title": "Background · bottom",
+      "type": "color",
+      "value": "#240A14"
+    },
+    {
+      "key": "play",
+      "title": "Start and pause",
+      "type": "color",
+      "value": "#DD2338"
+    },
+    {
+      "key": "restart",
+      "title": "Restart",
+      "type": "color",
+      "value": "#63243A"
+    },
+    {
+      "key": "letters",
+      "title": "Button labels",
+      "type": "color",
+      "value": "#FFF8E9"
+    }
   ],
   "actions": {
     "play": {
@@ -45,228 +93,27 @@
     "type": "vstack",
     "children": [
       {
-        "type": "hstack",
-        "children": [
-          {
-            "type": "zstack",
-            "children": [
-              {
-                "type": "image",
-                "value": "tomato",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "op": "lt",
-                    "args": [
-                      {
-                        "timer": "focus",
-                        "reading": "minuteProgress"
-                      },
-                      {
-                        "constant": 1
-                      }
-                    ]
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              },
-              {
-                "type": "image",
-                "value": "bite1",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "op": "gte",
-                    "args": [
-                      {
-                        "timer": "focus",
-                        "reading": "minuteProgress"
-                      },
-                      {
-                        "constant": 0.2
-                      }
-                    ]
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              },
-              {
-                "type": "image",
-                "value": "bite2",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "op": "gte",
-                    "args": [
-                      {
-                        "timer": "focus",
-                        "reading": "minuteProgress"
-                      },
-                      {
-                        "constant": 0.4
-                      }
-                    ]
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              },
-              {
-                "type": "image",
-                "value": "bite3",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "op": "gte",
-                    "args": [
-                      {
-                        "timer": "focus",
-                        "reading": "minuteProgress"
-                      },
-                      {
-                        "constant": 0.6
-                      }
-                    ]
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              },
-              {
-                "type": "image",
-                "value": "bite4",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "op": "gte",
-                    "args": [
-                      {
-                        "timer": "focus",
-                        "reading": "minuteProgress"
-                      },
-                      {
-                        "constant": 0.8
-                      }
-                    ]
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              },
-              {
-                "type": "image",
-                "value": "done",
-                "style": {
-                  "width": 60,
-                  "height": 60
-                },
-                "bindings": {
-                  "visible": {
-                    "timer": "focus",
-                    "reading": "completed"
-                  }
-                },
-                "transition": {
-                  "effect": "scale",
-                  "duration": 0.26,
-                  "curve": "snappy"
-                }
-              }
-            ],
-            "spacing": 0,
-            "style": {
-              "alignment": "center",
-              "width": 60,
-              "height": 60
-            }
-          },
-          {
-            "type": "vstack",
-            "children": [
-              {
-                "type": "text",
-                "value": "EATEN",
-                "style": {
-                  "tracking": 1.3,
-                  "size": 10,
-                  "weight": "heavy",
-                  "color": "#FF9B86",
-                  "design": "rounded"
-                }
-              },
-              {
-                "type": "text",
-                "value": "{{metric.value}}/{{option.duration}}",
-                "style": {
-                  "size": 19,
-                  "weight": "heavy",
-                  "color": "#FFF1D8",
-                  "design": "rounded"
-                },
-                "metric": {
-                  "expression": {
-                    "timer": "focus",
-                    "reading": "elapsedMinutes"
-                  },
-                  "digits": 0
-                },
-                "transition": {
-                  "effect": "numeric"
-                }
-              }
-            ],
-            "spacing": 2,
-            "style": {
-              "alignment": "center",
-              "width": 60
-            }
-          }
-        ],
-        "spacing": 6,
+        "type": "image",
+        "value": "tomato",
         "style": {
-          "alignment": "center"
+          "width": 78,
+          "height": 78,
+          "color": "accent"
+        },
+        "motion": {
+          "type": "frameAnimation",
+          "preset": "bite",
+          "timer": "focus"
         }
       },
       {
         "type": "timer",
         "value": "focus",
         "style": {
-          "height": 36,
-          "size": 32,
+          "height": 32,
+          "size": 31,
           "weight": "heavy",
-          "color": "#FFF1D8",
+          "color": "ink",
           "design": "rounded"
         }
       },
@@ -281,8 +128,8 @@
               "width": 64,
               "height": 34,
               "radius": 17,
-              "background": "#D41C30",
-              "color": "#FFF1D8"
+              "background": "@play",
+              "color": "@letters"
             },
             "children": [
               {
@@ -317,7 +164,7 @@
                     "style": {
                       "size": 13,
                       "weight": "bold",
-                      "color": "#FFF1D8",
+                      "color": "@letters",
                       "design": "rounded"
                     }
                   },
@@ -333,7 +180,7 @@
                     "style": {
                       "size": 13,
                       "weight": "bold",
-                      "color": "#FFF1D8",
+                      "color": "@letters",
                       "design": "rounded"
                     }
                   },
@@ -349,7 +196,7 @@
                     "style": {
                       "size": 13,
                       "weight": "bold",
-                      "color": "#FFF1D8",
+                      "color": "@letters",
                       "design": "rounded"
                     }
                   }
@@ -369,10 +216,10 @@
               "width": 64,
               "height": 34,
               "radius": 17,
-              "background": "#66202B",
+              "background": "@restart",
               "size": 13,
               "weight": "bold",
-              "color": "#FFF1D8",
+              "color": "@letters",
               "design": "rounded"
             }
           }
@@ -383,9 +230,165 @@
         }
       }
     ],
-    "spacing": 3,
+    "spacing": 2,
     "style": {
       "alignment": "center"
     }
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "style": {
+      "alignment": "center"
+    },
+    "spacing": 7,
+    "children": [
+      {
+        "type": "image",
+        "value": "tomato",
+        "style": {
+          "width": 136,
+          "height": 136,
+          "color": "accent"
+        },
+        "motion": {
+          "type": "frameAnimation",
+          "preset": "bite",
+          "timer": "focus"
+        }
+      },
+      {
+        "type": "vstack",
+        "spacing": 8,
+        "style": {
+          "alignment": "center"
+        },
+        "children": [
+          {
+            "type": "timer",
+            "value": "focus",
+            "style": {
+              "height": 54,
+              "size": 44,
+              "weight": "heavy",
+              "color": "ink",
+              "design": "rounded",
+              "width": 160
+            }
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "value": "Start or pause",
+                "action": "play",
+                "style": {
+                  "width": 74,
+                  "height": 39,
+                  "radius": 19,
+                  "background": "@play",
+                  "color": "@letters"
+                },
+                "children": [
+                  {
+                    "type": "zstack",
+                    "children": [
+                      {
+                        "type": "text",
+                        "value": "Start",
+                        "bindings": {
+                          "visible": {
+                            "op": "eq",
+                            "args": [
+                              {
+                                "op": "add",
+                                "args": [
+                                  {
+                                    "timer": "focus",
+                                    "reading": "running"
+                                  },
+                                  {
+                                    "timer": "focus",
+                                    "reading": "paused"
+                                  }
+                                ]
+                              },
+                              {
+                                "constant": 0
+                              }
+                            ]
+                          }
+                        },
+                        "style": {
+                          "size": 13,
+                          "weight": "bold",
+                          "color": "@letters",
+                          "design": "rounded"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "value": "Pause",
+                        "bindings": {
+                          "visible": {
+                            "timer": "focus",
+                            "reading": "running"
+                          }
+                        },
+                        "style": {
+                          "size": 13,
+                          "weight": "bold",
+                          "color": "@letters",
+                          "design": "rounded"
+                        }
+                      },
+                      {
+                        "type": "text",
+                        "value": "Resume",
+                        "bindings": {
+                          "visible": {
+                            "timer": "focus",
+                            "reading": "paused"
+                          }
+                        },
+                        "style": {
+                          "size": 13,
+                          "weight": "bold",
+                          "color": "@letters",
+                          "design": "rounded"
+                        }
+                      }
+                    ],
+                    "spacing": 0,
+                    "style": {
+                      "alignment": "center"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "button",
+                "value": "Restart",
+                "action": "restart",
+                "style": {
+                  "width": 74,
+                  "height": 39,
+                  "radius": 19,
+                  "background": "@restart",
+                  "size": 13,
+                  "weight": "bold",
+                  "color": "@letters",
+                  "design": "rounded"
+                }
+              }
+            ],
+            "spacing": 6,
+            "style": {
+              "alignment": "center"
+            }
+          }
+        ]
+      }
+    ]
   }
 }

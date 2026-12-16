@@ -137,10 +137,14 @@ def check(obj):
     count = 0
 
     def visit(node, depth, multiplier):
-        nonlocal count
+        nonlocal count, masks
         count += multiplier
         if depth > 8 or count > 64:
             raise ValueError("Maximum eight levels and 64 expanded nodes")
+        if "motion" in node:
+            masks += multiplier
+            if masks > 4 or node["motion"]["timer"] not in declared:
+                raise ValueError("Choose a declared timer and at most four image masks per layout")
         if node["type"] == "timer" and node["value"] not in declared:
             raise ValueError("Timer node requires a declared duration")
         if "action" in node and node["action"] not in actions:
@@ -152,6 +156,7 @@ def check(obj):
 
     for key in ["layout", "mediumLayout", "largeLayout", "extraLargeLayout"]:
         if key in obj:
+            masks = 0
             check_timer_inputs(obj[key])
             visit(obj[key], 1, 1)
 

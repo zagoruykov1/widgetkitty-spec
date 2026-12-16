@@ -16,6 +16,8 @@ A timer node uses a named local countdown. Declare exactly one duration per key 
 
 Start always restarts the full duration. Pause freezes the remaining time. Resume sets a new deadline. Reset returns to the idle display at full duration. An expired timer reads zero. Timer text uses a SwiftUI date interval on the Home Screen, so updating the digits requires no per-second requests. There is no alarm, automatic action or guaranteed redraw of surrounding controls at expiry.
 
+See [timer-driven masks](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md) for image animation between timeline updates.
+
 ### Timer readings in 0.12
 
 Use {"timer":"rest","reading":"progress"} as a numeric expression in bindings, metrics, path coordinates or paint cases. Reading identifiers are case-sensitive. Each timer needs its own declared duration.

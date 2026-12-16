@@ -1,6 +1,10 @@
 {
   "schemaVersion": 1,
-  "appVersion": "0.12",
+  "appVersion": "0.13",
+  "imageMotion": [
+    {"type":"progressMask","directions":["fill","drain"],"documentation":"../docs/recipes/motion.md"},
+    {"type":"frameAnimation","presets":["bite"],"documentation":"../docs/recipes/motion.md"}
+  ],
   "actions": [
     {
       "id": "state.add",
