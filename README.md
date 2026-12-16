@@ -1,6 +1,6 @@
 # WidgetKitty JSON v1
 
-Create an interactive iPhone Home Screen widget in a conversation with your preferred AI agent. You need WidgetKitty 0.14 or later on iPhone to import it. No skill installation, developer account or local build is required to author a widget.
+Create an interactive iPhone Home Screen widget in a conversation with your preferred AI agent. You need WidgetKitty 0.15 or later on iPhone to import it. No skill installation, developer account or local build is required to author a widget.
 
 ## Start here
 
@@ -15,6 +15,8 @@ Keep your JSON. To change it, send the original document and your request back t
 ## Actions and bindings
 
 [Pomodoro](Examples/pomodoro.json) is the reference widget tested on iPhone 11 Pro with WidgetKitty 0.13. Its Small and Medium layouts share one timer, two buttons, an adjustable duration and seven colors. See [Frame Animation and Progress Mask](docs/recipes/motion.md) for the repeating bite and a full-session sweep. WidgetKit may skip frames.
+
+Try [Fifteen](Examples/fifteen.json) for a Large-only sliding puzzle with persistent moves on iPhone.
 
 For a kitchen timer with a stepping scale, see [Rest dial](Examples/advanced/032.json) and [the tick preset](docs/recipes/motion.md#tick-014).
 

@@ -162,6 +162,8 @@ def check(obj):
         count += multiplier
         if depth > 8 or count > 64:
             raise ValueError("Maximum eight levels and 64 expanded nodes")
+        if node.get("board", {}).get("kind") == "fifteen" and obj["supportedFamilies"] != ["large"]:
+            raise ValueError("Fifteen requires a Large-only layout")
         if "motion" in node:
             masks += multiplier
             if masks > 4 or node["motion"]["timer"] not in declared:

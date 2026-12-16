@@ -1,6 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
+  "if": {"properties":{"supportedFamilies":{"const":["large"]}}},
+  "then": {"properties":{"mediumLayout":false,"largeLayout":false,"extraLargeLayout":false}},
   "additionalProperties": false,
   "properties": {
     "suggestions": {
@@ -78,6 +80,7 @@
     },
     "supportedFamilies": {
       "enum": [
+        ["large"],
         [
           "small",
           "medium"
@@ -521,7 +524,7 @@
             "visibleWhen": {"$ref":"#/$defs/condition"}
           }
         },
-        {"type":"object","additionalProperties":false,"properties":{"type":{"const":"board"},"style":{"$ref":"#/$defs/style"},"bindings":{"$ref":"#/$defs/bindings"},"paintCases":{"$ref":"#/$defs/paintCases"},"styleCases":{"$ref":"#/$defs/styleCases"},"visibleWhen":{"$ref":"#/$defs/condition"},"visibleAny":{"$ref":"#/$defs/conditions"},"transition":{"$ref":"#/$defs/nonNumericTransition"},"board":{"oneOf":[{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"mines"},"columns":{"enum":[3,4,5,6,7,8]},"rows":{"enum":[3,4,5,6]},"mines":{"type":"integer","minimum":1,"maximum":31}},"required":["kind","columns","rows","mines"]},{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"maze"},"columns":{"enum":[7,9,11,13]},"rows":{"enum":[7,9,11,13]}},"required":["kind","columns","rows"]},{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"pixels"},"columns":{"enum":[4,6,8,10,12]},"rows":{"enum":[4,6,8,10,12]},"palette":{"type":"array","minItems":8,"maxItems":8,"uniqueItems":true,"items":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"}}},"required":["kind","columns","rows","palette"]}]}},"required":["type","board"]},
+        {"type":"object","additionalProperties":false,"properties":{"type":{"const":"board"},"style":{"$ref":"#/$defs/style"},"bindings":{"$ref":"#/$defs/bindings"},"paintCases":{"$ref":"#/$defs/paintCases"},"styleCases":{"$ref":"#/$defs/styleCases"},"visibleWhen":{"$ref":"#/$defs/condition"},"visibleAny":{"$ref":"#/$defs/conditions"},"transition":{"$ref":"#/$defs/nonNumericTransition"},"board":{"oneOf":[{"const":{"kind":"fifteen","columns":4,"rows":4}},{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"mines"},"columns":{"enum":[3,4,5,6,7,8]},"rows":{"enum":[3,4,5,6]},"mines":{"type":"integer","minimum":1,"maximum":31}},"required":["kind","columns","rows","mines"]},{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"maze"},"columns":{"enum":[7,9,11,13]},"rows":{"enum":[7,9,11,13]}},"required":["kind","columns","rows"]},{"type":"object","additionalProperties":false,"properties":{"kind":{"const":"pixels"},"columns":{"enum":[4,6,8,10,12]},"rows":{"enum":[4,6,8,10,12]},"palette":{"type":"array","minItems":8,"maxItems":8,"uniqueItems":true,"items":{"type":"string","pattern":"^#[a-fA-F0-9]{6}$"}}},"required":["kind","columns","rows","palette"]}]}},"required":["type","board"]},
         {"type":"object","additionalProperties":false,"properties":{"type":{"const":"path"},"style":{"$ref":"#/$defs/style"},"bindings":{"$ref":"#/$defs/bindings"},"paintCases":{"$ref":"#/$defs/paintCases"},"styleCases":{"$ref":"#/$defs/styleCases"},"visibleWhen":{"$ref":"#/$defs/condition"},"visibleAny":{"$ref":"#/$defs/conditions"},"transition":{"$ref":"#/$defs/nonNumericTransition"},"path":{"type":"array","minItems":2,"maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["cmd","args"],"properties":{"cmd":{"enum":["M","L","Q","C","Z"]},"args":{"type":"array","maxItems":6,"items":{"$ref":"#/$defs/expression"}}}}}},"required":["type","path"]},
         {"type":"object","additionalProperties":false,"properties":{"type":{"const":"timer"},"value":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"style":{"$ref":"#/$defs/style"},"bindings":{"$ref":"#/$defs/bindings"},"paintCases":{"$ref":"#/$defs/paintCases"},"styleCases":{"$ref":"#/$defs/styleCases"},"visibleWhen":{"$ref":"#/$defs/condition"},"visibleAny":{"$ref":"#/$defs/conditions"},"transition":{"$ref":"#/$defs/nonNumericTransition"}},"required":["type","value"]},
         {

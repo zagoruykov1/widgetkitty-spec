@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "fifteen",
+  "name": "Fifteen",
+  "description": "Tap a gold tile to slide it into the gap. Arrange 1–15 in rows with the gap at the bottom right.",
+  "supportedFamilies": ["large"],
+  "inset": 14,
+  "controls": ["name"],
+  "preferences": [
+    {"type":"color","key":"tray","title":"Background","value":"#173B93"},
+    {"type":"color","key":"tile","title":"Tiles","value":"#F9F6EB"},
+    {"type":"color","key":"active","title":"Movable tiles","value":"#FFCA52"},
+    {"type":"color","key":"number","title":"Numbers","value":"#152E65"}
+  ],
+  "light": {
+    "background": "@tray",
+    "foreground": "@tile",
+    "accent": "@active",
+    "secondary": "@number"
+  },
+  "layout": {
+    "type": "board",
+    "board": {"kind":"fifteen","columns":4,"rows":4}
+  }
+}

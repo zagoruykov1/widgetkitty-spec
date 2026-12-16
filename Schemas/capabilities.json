@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "appVersion": "0.14",
+  "appVersion": "0.15",
   "imageMotion": [
     {"type":"progressMask","directions":["fill","drain"],"documentation":"../docs/recipes/motion.md"},
     {"type":"frameAnimation","presets":["bite","tick"],"documentation":"../docs/recipes/motion.md"}

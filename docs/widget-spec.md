@@ -2,6 +2,10 @@
 
 Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [reference example](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
 
+## Version 0.15 Large-only layouts
+
+Use `"supportedFamilies":["large"]` with a single `layout` and no size overrides. The [Fifteen board](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/boards.md) requires this form. Smaller instances show a size hint. The Home Screen picker still lists the shared WidgetKitty widget in multiple sizes.
+
 ## Version 0.14 stepped dial
 
 Use the [tick preset](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md#tick-014) for a scale with a fixed pointer. The frame changes once per elapsed second when the system updates the clock. Earlier builds reject this preset.
@@ -25,7 +29,7 @@ See the [bounded action catalog](https://raw.githubusercontent.com/zagoruykov1/w
 
 ## Document
 
-Required fields are schemaVersion (1), id (1–64 lowercase ASCII letters, digits and hyphens, beginning with a letter or digit), name (1–48 nonblank characters), supportedFamilies (small followed by medium, optionally followed by large and then extraLarge), and layout (one node). Optional mediumLayout, largeLayout and extraLargeLayout replace the entire root per size. A missing override inherits the next smaller tree. The optional description is display metadata. A saved ID is immutable. Import creates a unique ID on collision.
+Required fields are schemaVersion (1), id (1–64 lowercase ASCII letters, digits and hyphens, beginning with a letter or digit), name (1–48 nonblank characters), supportedFamilies (large alone, or small followed by medium, optionally followed by large and then extraLarge), and layout (one node). Optional mediumLayout, largeLayout and extraLargeLayout replace the entire root per size. A missing override inherits the next smaller tree. The optional description is display metadata. A saved ID is immutable. Import creates a unique ID on collision.
 
 Use inset for the outer margin, default 16 points, range 0–32. Optional light and dark palettes contain background, foreground, secondary and accent colors. Add gradient for a second background stop and direction (down, right or diagonal). Dark falls back to light. Without either palette, system colors apply.
 
