@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "color-hunt",
+  "name": "Color hunt",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "inset": 12,
+  "layout": {
+    "type": "library",
+    "value": "album"
+  },
+  "sources": {
+    "album": {
+      "type": "library",
+      "library": "colorHunt",
+      "label": "Family album",
+      "valueType": "text"
+    }
+  }
+}

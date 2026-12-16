@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "id": "ready-together",
+  "name": "Ready together",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "inset": 12,
+  "layout": {
+    "type": "text",
+    "value": "Choose Medium",
+    "font": "headline"
+  },
+  "state": {
+    "fox": {
+      "initial": 0,
+      "maximum": 3,
+      "daily": true
+    },
+    "bear": {
+      "initial": 0,
+      "maximum": 3,
+      "daily": true
+    }
+  },
+  "actions": {
+    "fox": {
+      "cycle": "fox"
+    },
+    "bear": {
+      "cycle": "bear"
+    }
+  },
+  "sources": {
+    "temp": {
+      "type": "http",
+      "label": "current.temperature_2m",
+      "valueType": "number",
+      "request": {
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=57.15&longitude=65.53&timezone=auto&current=temperature_2m",
+        "path": "current.temperature_2m",
+        "interval": 900
+      }
+    }
+  },
+  "mediumLayout": {
+    "type": "zstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "🚪",
+        "style": {
+          "size": 32,
+          "positionX": 0.5,
+          "positionY": 0.57,
+          "alignment": "center"
+        }
+      },
+      {
+        "type": "text",
+        "value": "Tyumen  {{metric.value}}°C · Open-Meteo",
+        "style": {
+          "size": 12,
+          "positionX": 0.5,
+          "positionY": 0.08,
+          "alignment": "center"
+        },
+        "metric": {
+          "source": "temp"
+        }
+      },
+      {
+        "type": "button",
+        "action": "fox",
+        "value": "Dress fox",
+        "children": [
+          {
+            "type": "zstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "🦊",
+                "style": {
+                  "size": 26,
+                  "positionX": 0.5,
+                  "positionY": 0.38,
+                  "alignment": "center"
+                }
+              },
+              {
+                "type": "text",
+                "value": "🧥",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.63,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👕",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.63,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "🥾",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.86,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👟",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.86,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "🧢",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.16,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 3,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👒",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.16,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "fox",
+                  "minimum": 3,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "style": {
+              "width": 46,
+              "height": 90,
+              "alignment": "center"
+            }
+          }
+        ],
+        "bindings": {
+          "positionX": {
+            "op": "add",
+            "args": [
+              {
+                "constant": 0.1
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "state": "fox"
+                  },
+                  {
+                    "constant": 0.094
+                  }
+                ]
+              }
+            ]
+          },
+          "positionY": {
+            "constant": 0.57
+          }
+        }
+      },
+      {
+        "type": "button",
+        "action": "bear",
+        "value": "Dress bear",
+        "children": [
+          {
+            "type": "zstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "🐻",
+                "style": {
+                  "size": 26,
+                  "positionX": 0.5,
+                  "positionY": 0.38,
+                  "alignment": "center"
+                }
+              },
+              {
+                "type": "text",
+                "value": "🧥",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.63,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👕",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.63,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 1,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "🥾",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.86,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👟",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.86,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 2,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "🧢",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.16,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 3,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "lt",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "👒",
+                "style": {
+                  "size": 20,
+                  "positionX": 0.5,
+                  "positionY": 0.16,
+                  "alignment": "center"
+                },
+                "visibleWhen": {
+                  "field": "bear",
+                  "minimum": 3,
+                  "maximum": 3
+                },
+                "bindings": {
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "temp"
+                      },
+                      {
+                        "constant": 15
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "style": {
+              "width": 46,
+              "height": 90,
+              "alignment": "center"
+            }
+          }
+        ],
+        "bindings": {
+          "positionX": {
+            "op": "add",
+            "args": [
+              {
+                "constant": 0.9
+              },
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "state": "bear"
+                  },
+                  {
+                    "constant": -0.094
+                  }
+                ]
+              }
+            ]
+          },
+          "positionY": {
+            "constant": 0.57
+          }
+        }
+      },
+      {
+        "type": "text",
+        "value": "Connect weather to dress",
+        "style": {
+          "size": 11,
+          "positionX": 0.5,
+          "positionY": 0.93,
+          "alignment": "center"
+        },
+        "bindings": {
+          "visible": {
+            "op": "coalesce",
+            "args": [
+              {
+                "op": "mul",
+                "args": [
+                  {
+                    "source": "temp"
+                  },
+                  {
+                    "constant": 0
+                  }
+                ]
+              },
+              {
+                "constant": 1
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

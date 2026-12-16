@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "case-055",
+  "name": "History",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "#F8F3E9",
+    "foreground": "#21201B",
+    "secondary": "#21201B",
+    "accent": "#21201B"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "ON THIS DAY",
+            "style": {
+              "size": 16,
+              "design": "serif",
+              "weight": "bold"
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "link",
+            "destination": "result-event",
+            "value": "Wikipedia ↗"
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "text",
+        "value": "{{sources.event}}",
+        "style": {
+          "size": 19,
+          "lines": 5,
+          "design": "serif"
+        }
+      }
+    ],
+    "spacing": 5
+  },
+  "sources": {
+    "event": {
+      "type": "http",
+      "label": "selected",
+      "valueType": "text",
+      "request": {
+        "url": "https://en.wikipedia.org/api/rest_v1/feed/onthisday/selected",
+        "path": "selected",
+        "interval": 900,
+        "feed": "wikipedia"
+      }
+    }
+  }
+}

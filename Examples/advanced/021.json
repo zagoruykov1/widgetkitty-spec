@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "case-021",
+  "name": "Time to leave",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "white",
+    "foreground": "black",
+    "accent": "#078652",
+    "secondary": "black"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "routeClock",
+      "valueType": "text",
+      "label": "Kindergarten calendar"
+    }
+  },
+  "layout": {
+    "type": "library",
+    "value": "collection"
+  }
+}

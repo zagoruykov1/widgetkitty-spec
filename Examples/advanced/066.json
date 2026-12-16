@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "pocket-maze",
+  "name": "Pocket Maze",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "inset": 12,
+  "light": {
+    "background": "#D8EF99",
+    "foreground": "#153C31",
+    "accent": "#4B731E",
+    "secondary": "#7C9F49"
+  },
+  "dark": {
+    "background": "#D8EF99",
+    "foreground": "#153C31",
+    "accent": "#4B731E",
+    "secondary": "#7C9F49"
+  },
+  "layout": {
+    "type": "text",
+    "value": "Pocket Maze · Choose Large",
+    "font": "headline"
+  },
+  "largeLayout": {
+    "type": "board",
+    "board": {
+      "kind": "maze",
+      "columns": 11,
+      "rows": 11
+    }
+  }
+}

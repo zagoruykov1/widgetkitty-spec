@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "commute",
+  "name": "Commute",
+  "description": "Send travel time from Shortcuts. Connect Minutes after adding.",
+  "supportedFamilies": ["small", "medium", "large"],
+  "sources": {
+    "minutes": {"type": "shortcut", "valueType": "number", "label": "Minutes"}
+  },
+  "preferences": [{"key":"route","type":"text","title":"Destination","value":"To work"}],
+  "light": {"background":"#142838","foreground":"#EDFAFF","secondary":"#ABBFCE","accent":"#77E6CD"},
+  "layout": {
+    "type": "vstack", "spacing": 4,
+    "children": [
+      {"type":"hstack","children":[
+        {"type":"symbol","value":"car.fill","style":{"color":"accent"}},
+        {"type":"text","value":"{{option.route}}","font":"headline"}
+      ]},
+      {"type":"spacer"},
+      {"type":"text","value":"{{sources.minutes}} min","style":{"size":32,"weight":"bold","design":"rounded"}},
+      {"type":"text","value":"{{updated.minutes}}","font":"caption","style":{"color":"muted"}}
+    ]
+  }
+}

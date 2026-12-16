@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "case-014",
+  "name": "Soundcheck",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "black",
+    "foreground": "#FF3939",
+    "accent": "#FF3939",
+    "secondary": "#FF3939"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "eventCountdown",
+      "valueType": "text",
+      "label": "Tour calendar · filter by Soundcheck"
+    }
+  },
+  "layout": {
+    "type": "vstack",
+    "spacing": 6,
+    "children": [
+      {
+        "type": "text",
+        "value": "SOUNDCHECK",
+        "font": "headline"
+      },
+      {
+        "type": "library",
+        "value": "collection",
+        "style": {
+          "size": 30,
+          "weight": "bold"
+        }
+      }
+    ]
+  }
+}

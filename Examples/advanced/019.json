@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "case-019",
+  "name": "Sheet music",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "light": {
+    "background": "white",
+    "foreground": "black",
+    "accent": "#535454",
+    "secondary": "black"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "latestPDF",
+      "valueType": "text",
+      "label": "Scores folder"
+    }
+  },
+  "layout": {
+    "type": "library",
+    "value": "collection"
+  }
+}

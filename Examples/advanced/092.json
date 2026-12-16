@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "engobe",
+  "name": "Engobe balance",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "{{state.grams}} g",
+        "style": {
+          "size": 18
+        }
+      },
+      {
+        "type": "text",
+        "value": "Clay  {{metric.value}} g",
+        "style": {
+          "size": 13,
+          "design": "monospaced"
+        },
+        "metric": {
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "state": "grams"
+              },
+              {
+                "constant": 0.6
+              }
+            ]
+          },
+          "digits": 1
+        }
+      },
+      {
+        "type": "text",
+        "value": "Frit  {{metric.value}} g",
+        "style": {
+          "size": 13,
+          "design": "monospaced"
+        },
+        "metric": {
+          "expression": {
+            "op": "mul",
+            "args": [
+              {
+                "state": "grams"
+              },
+              {
+                "constant": 0.4
+              }
+            ]
+          },
+          "digits": 1
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "button",
+            "value": "−10",
+            "action": "less",
+            "style": {
+              "width": 46,
+              "height": 34,
+              "radius": 12,
+              "color": "white",
+              "background": "#364647",
+              "size": 16,
+              "weight": "semibold"
+            }
+          },
+          {
+            "type": "button",
+            "value": "+10",
+            "action": "more",
+            "style": {
+              "width": 46,
+              "height": 34,
+              "radius": 12,
+              "color": "white",
+              "background": "#364647",
+              "size": 16,
+              "weight": "semibold"
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ],
+    "spacing": 6,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "symbol",
+            "value": "scalemass.fill",
+            "style": {
+              "size": 35,
+              "color": "#7A5936"
+            }
+          },
+          {
+            "type": "text",
+            "value": "{{state.grams}} g",
+            "style": {
+              "size": 24,
+              "design": "serif"
+            }
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "value": "−10",
+                "action": "less",
+                "style": {
+                  "width": 46,
+                  "height": 34,
+                  "radius": 12,
+                  "color": "white",
+                  "background": "#364647",
+                  "size": 16,
+                  "weight": "semibold"
+                }
+              },
+              {
+                "type": "button",
+                "value": "+10",
+                "action": "more",
+                "style": {
+                  "width": 46,
+                  "height": 34,
+                  "radius": 12,
+                  "color": "white",
+                  "background": "#364647",
+                  "size": 16,
+                  "weight": "semibold"
+                }
+              }
+            ],
+            "spacing": 6,
+            "style": {
+              "alignment": "center"
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "alignment": "center"
+        }
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "ENGOBE",
+            "style": {
+              "size": 13,
+              "tracking": 2
+            }
+          },
+          {
+            "type": "text",
+            "value": "Clay  {{metric.value}} g",
+            "style": {
+              "size": 13,
+              "design": "monospaced"
+            },
+            "metric": {
+              "expression": {
+                "op": "mul",
+                "args": [
+                  {
+                    "state": "grams"
+                  },
+                  {
+                    "constant": 0.6
+                  }
+                ]
+              },
+              "digits": 1
+            }
+          },
+          {
+            "type": "text",
+            "value": "Frit  {{metric.value}} g",
+            "style": {
+              "size": 13,
+              "design": "monospaced"
+            },
+            "metric": {
+              "expression": {
+                "op": "mul",
+                "args": [
+                  {
+                    "state": "grams"
+                  },
+                  {
+                    "constant": 0.4
+                  }
+                ]
+              },
+              "digits": 1
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ],
+    "spacing": 20,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "inset": 14,
+  "state": {
+    "grams": {
+      "initial": 250,
+      "maximum": 1000
+    }
+  },
+  "actions": {
+    "less": {
+      "add": {
+        "grams": -10
+      },
+      "requires": [
+        {
+          "field": "grams",
+          "minimum": 20,
+          "maximum": 1000
+        }
+      ]
+    },
+    "more": {
+      "add": {
+        "grams": 10
+      },
+      "requires": [
+        {
+          "field": "grams",
+          "minimum": 10,
+          "maximum": 1000
+        }
+      ]
+    }
+  },
+  "light": {
+    "background": "#FBF3DF",
+    "foreground": "#352616",
+    "secondary": "#695641",
+    "accent": "#364647"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "tyumen",
+  "name": "Tyumen Forecast",
+  "description": "12 hours in Tyumen. Connect Open-Meteo for a live forecast without location access.",
+  "supportedFamilies": ["small", "medium", "large"],
+  "inset": 16,
+  "light": {"background":"#102642","foreground":"#F9FCFF","secondary":"#B4CEE2","accent":"#96DFF8"},
+  "sources": {
+    "temp": {
+      "type":"http","valueType":"number","label":"Open-Meteo",
+      "request":{
+        "url":"https://api.open-meteo.com/v1/forecast?latitude=57.15&longitude=65.53&hourly=temperature_2m&forecast_hours=12&timezone=auto",
+        "interval":3600,"path":"hourly.temperature_2m",
+        "series":{"limit":12,"labelsPath":"hourly.time"}
+      }
+    }
+  },
+  "layout":{
+    "type":"vstack","spacing":4,"children":[
+      {"type":"text","value":"Tyumen · {{start.temp}}","font":"headline"},
+      {"type":"text","value":"{{metric.value}}°C","metric":{"source":"temp","threshold":0,"belowColor":"accent"},"style":{"size":31,"weight":"bold","design":"rounded"}},
+      {"type":"chart","series":"temp","style":{"stroke":2}},
+      {"type":"link","value":"Open-Meteo.com","style":{"size":11,"color":"muted"}}
+    ]
+  },
+  "mediumLayout":{
+    "type":"vstack","spacing":5,"children":[
+      {"type":"hstack","children":[
+        {"type":"text","value":"Tyumen","font":"headline"},
+        {"type":"spacer"},
+        {"type":"text","value":"{{start.temp}} – {{end.temp}}","font":"caption"}
+      ]},
+      {"type":"hstack","spacing":16,"children":[
+        {"type":"text","value":"{{metric.value}}°C","metric":{"source":"temp","digits":1,"threshold":0,"belowColor":"accent"},"style":{"size":34,"weight":"bold","design":"rounded"}},
+        {"type":"chart","series":"temp","style":{"stroke":2}}
+      ]},
+      {"type":"hstack","children":[
+        {"type":"text","value":"Low {{metric.value}}°","metric":{"source":"temp","operation":"min"},"font":"caption"},
+        {"type":"text","value":"High {{metric.value}}°","metric":{"source":"temp","operation":"max"},"font":"caption"},
+        {"type":"spacer"},
+        {"type":"link","value":"Open-Meteo.com","style":{"size":11,"color":"muted"}}
+      ]}
+    ]
+  },
+  "largeLayout":{
+    "type":"vstack","spacing":9,"children":[
+      {"type":"hstack","children":[
+        {"type":"text","value":"Tyumen","font":"headline"},
+        {"type":"spacer"},
+        {"type":"text","value":"12h avg  {{metric.value}}°C","metric":{"source":"temp","operation":"mean","digits":1},"font":"caption"}
+      ]},
+      {"type":"text","value":"{{metric.value}}°C","metric":{"source":"temp","digits":1,"threshold":0,"belowColor":"accent"},"style":{"size":38,"weight":"bold","design":"rounded"}},
+      {"type":"chart","series":"temp","style":{"stroke":2}},
+      {"type":"divider"},
+      {"type":"vstack","spacing":6,"rows":{"source":"temp","limit":5},"children":[
+        {"type":"hstack","children":[
+          {"type":"text","value":"{{item.time}}","style":{"size":13,"design":"monospaced"}},
+          {"type":"spacer"},
+          {"type":"text","value":"{{metric.value}}°C","metric":{"digits":1,"threshold":0,"belowColor":"accent"},"style":{"size":15,"weight":"semibold"}}
+        ]}
+      ]},
+      {"type":"hstack","children":[
+        {"type":"link","value":"Open-Meteo.com","style":{"size":11,"color":"muted"}},
+        {"type":"spacer"},
+        {"type":"text","value":"Updated {{refreshed.temp}}","font":"caption"}
+      ]}
+    ]
+  }
+}

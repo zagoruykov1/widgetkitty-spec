@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "countdown",
+  "name": "Countdown",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "symbol",
+            "value": "snowflake",
+            "style": {
+              "size": 18
+            }
+          },
+          {
+            "type": "text",
+            "value": "New Year",
+            "style": {
+              "size": 17,
+              "weight": "semibold"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "{{event.days}}",
+            "style": {
+              "size": 44,
+              "weight": "bold",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "text",
+            "value": "days",
+            "style": {
+              "size": 16,
+              "color": "muted"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "text",
+        "value": "{{event.date}}",
+        "style": {
+          "size": 13,
+          "color": "muted",
+          "design": "monospaced"
+        }
+      }
+    ],
+    "spacing": 5
+  },
+  "light": {
+    "background": "#E2F2FF",
+    "foreground": "#112442",
+    "accent": "#2354CE",
+    "secondary": "#455E87",
+    "gradient": "#F5F9FF"
+  },
+  "dark": {
+    "background": "#101F42",
+    "foreground": "#F6F9FF",
+    "accent": "#91CEFF",
+    "secondary": "#A0BDE9",
+    "gradient": "#192F5A"
+  },
+  "eventDate": "2028-01-01",
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "symbol",
+            "value": "snowflake",
+            "style": {
+              "size": 18
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "text",
+            "value": "New Year",
+            "style": {
+              "size": 21,
+              "weight": "bold"
+            }
+          },
+          {
+            "type": "text",
+            "value": "{{event.date}}",
+            "style": {
+              "size": 13,
+              "color": "muted",
+              "design": "monospaced"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "{{event.days}}",
+            "style": {
+              "size": 44,
+              "weight": "bold",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "text",
+            "value": "days",
+            "style": {
+              "size": 16,
+              "color": "muted"
+            }
+          }
+        ],
+        "spacing": 5,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ],
+    "spacing": 14
+  }
+}

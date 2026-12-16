@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "id": "case-099",
+  "name": "Kiln recorder",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "light": {
+    "background": "#F8F3E9",
+    "foreground": "#21201B",
+    "secondary": "#21201B",
+    "accent": "#21201B"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "KILN  •  0–1300 °C",
+        "style": {
+          "size": 19,
+          "design": "monospaced"
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "Plan",
+            "style": {
+              "size": 16,
+              "color": "#245F58"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Measured",
+            "style": {
+              "size": 16,
+              "color": "#AF3922"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "zstack",
+        "children": [
+          {
+            "type": "image",
+            "value": "grid",
+            "style": {
+              "imageMode": "fill"
+            }
+          },
+          {
+            "type": "chart",
+            "series": "plan",
+            "style": {
+              "color": "#245F58",
+              "stroke": 2
+            },
+            "domain": [
+              0,
+              1300
+            ]
+          },
+          {
+            "type": "chart",
+            "series": "probe",
+            "style": {
+              "color": "#AF3922",
+              "stroke": 2
+            },
+            "domain": [
+              0,
+              1300
+            ]
+          },
+          {
+            "type": "rectangle",
+            "style": {
+              "width": 86,
+              "color": "orange",
+              "opacity": 0.22
+            },
+            "bindings": {
+              "positionX": {
+                "op": "div",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "state": "section"
+                      },
+                      {
+                        "constant": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 3
+                  }
+                ]
+              },
+              "positionY": {
+                "constant": 0.5
+              }
+            }
+          }
+        ],
+        "spacing": 5,
+        "style": {
+          "height": 186
+        }
+      },
+      {
+        "type": "button",
+        "value": "Inspect · {{label.section}}",
+        "action": "next"
+      }
+    ],
+    "spacing": 5
+  },
+  "images": {
+    "grid": "<svg viewBox='0 0 80 80'><rect x='0' width='0.2' height='80' fill='#BCAAA0'/><rect y='0' height='0.2' width='80' fill='#BCAAA0'/><rect x='8' width='0.2' height='80' fill='#BCAAA0'/><rect y='8' height='0.2' width='80' fill='#BCAAA0'/><rect x='16' width='0.2' height='80' fill='#BCAAA0'/><rect y='16' height='0.2' width='80' fill='#BCAAA0'/><rect x='24' width='0.2' height='80' fill='#BCAAA0'/><rect y='24' height='0.2' width='80' fill='#BCAAA0'/><rect x='32' width='0.2' height='80' fill='#BCAAA0'/><rect y='32' height='0.2' width='80' fill='#BCAAA0'/><rect x='40' width='0.2' height='80' fill='#BCAAA0'/><rect y='40' height='0.2' width='80' fill='#BCAAA0'/><rect x='48' width='0.2' height='80' fill='#BCAAA0'/><rect y='48' height='0.2' width='80' fill='#BCAAA0'/><rect x='56' width='0.2' height='80' fill='#BCAAA0'/><rect y='56' height='0.2' width='80' fill='#BCAAA0'/><rect x='64' width='0.2' height='80' fill='#BCAAA0'/><rect y='64' height='0.2' width='80' fill='#BCAAA0'/><rect x='72' width='0.2' height='80' fill='#BCAAA0'/><rect y='72' height='0.2' width='80' fill='#BCAAA0'/></svg>"
+  },
+  "sources": {
+    "plan": {
+      "type": "shortcut",
+      "label": "Plan",
+      "valueType": "number",
+      "csv": {
+        "limit": 48,
+        "valueKey": "plan",
+        "labelKey": "time"
+      }
+    },
+    "probe": {
+      "type": "shortcut",
+      "label": "Measured",
+      "valueType": "number",
+      "csv": {
+        "limit": 48,
+        "valueKey": "actual",
+        "labelKey": "time"
+      }
+    }
+  },
+  "actions": {
+    "next": {
+      "cycle": "section"
+    }
+  },
+  "state": {
+    "section": {
+      "initial": 0,
+      "maximum": 2,
+      "labels": [
+        "Start",
+        "Middle",
+        "End"
+      ]
+    }
+  }
+}

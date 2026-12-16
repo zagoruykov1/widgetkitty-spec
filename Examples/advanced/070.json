@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "pixel-pad",
+  "name": "Pixel Pad",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "inset": 12,
+  "light": {
+    "background": "#FFF9EC",
+    "foreground": "#212336",
+    "accent": "#FFD363",
+    "secondary": "#625885"
+  },
+  "dark": {
+    "background": "#FFF9EC",
+    "foreground": "#212336",
+    "accent": "#FFD363",
+    "secondary": "#625885"
+  },
+  "layout": {
+    "type": "text",
+    "value": "Pixel Pad · Choose Large",
+    "font": "headline"
+  },
+  "largeLayout": {
+    "type": "board",
+    "board": {
+      "kind": "pixels",
+      "columns": 12,
+      "rows": 12,
+      "palette": [
+        "#202337",
+        "#EB5260",
+        "#F39243",
+        "#FFDA42",
+        "#49CA77",
+        "#188CCF",
+        "#893ACB",
+        "#EB7DB3"
+      ]
+    }
+  }
+}

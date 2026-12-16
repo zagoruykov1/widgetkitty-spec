@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "id": "custom-dashboard",
+  "name": "Custom Dashboard",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "symbol",
+            "value": "waveform.path.ecg"
+          },
+          {
+            "type": "text",
+            "value": "Weekly plan",
+            "style": {
+              "size": 15,
+              "weight": "semibold"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "18",
+            "style": {
+              "size": 34,
+              "weight": "bold",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "text",
+            "value": "/ 24 h",
+            "style": {
+              "size": 14,
+              "color": "muted"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "chart",
+        "points": [
+          0.12,
+          0.18,
+          0.47,
+          0.23,
+          0.74,
+          0.45,
+          0.82,
+          0.59,
+          0.9
+        ],
+        "style": {
+          "height": 32
+        }
+      }
+    ],
+    "spacing": 5
+  },
+  "light": {
+    "background": "#E5F8EC",
+    "foreground": "#123731",
+    "accent": "#007653",
+    "secondary": "#406A5B"
+  },
+  "dark": {
+    "background": "#102C27",
+    "foreground": "#E8FFF1",
+    "accent": "#76E6B8",
+    "secondary": "#9BC8B8"
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "symbol",
+                "value": "waveform.path.ecg"
+              },
+              {
+                "type": "text",
+                "value": "Weekly plan",
+                "style": {
+                  "size": 15,
+                  "weight": "semibold"
+                }
+              }
+            ],
+            "spacing": 5
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "18",
+                "style": {
+                  "size": 34,
+                  "weight": "bold",
+                  "design": "rounded"
+                }
+              },
+              {
+                "type": "text",
+                "value": "/ 24 h",
+                "style": {
+                  "size": 14,
+                  "color": "muted"
+                }
+              }
+            ],
+            "spacing": 5
+          },
+          {
+            "type": "chart",
+            "points": [
+              0.12,
+              0.18,
+              0.47,
+              0.23,
+              0.74,
+              0.45,
+              0.82,
+              0.59,
+              0.9
+            ],
+            "style": {
+              "height": 32
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "zstack",
+        "children": [
+          {
+            "type": "gauge",
+            "value": "0.75",
+            "style": {
+              "stroke": 10
+            }
+          },
+          {
+            "type": "text",
+            "value": "75%",
+            "style": {
+              "size": 22,
+              "weight": "heavy"
+            }
+          }
+        ],
+        "spacing": 5,
+        "style": {
+          "width": 102,
+          "height": 102
+        }
+      }
+    ],
+    "spacing": 12
+  },
+  "description": "Static example. Edit the values to match your plan."
+}

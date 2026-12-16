@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 1,
+  "id": "daily-habits",
+  "name": "Daily Habits",
+  "description": "Daily checklist and a water counter. Resets at local midnight.",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "preferences": [
+    {
+      "type": "text",
+      "title": "Water",
+      "key": "water",
+      "value": "Hydrate"
+    },
+    {
+      "type": "text",
+      "title": "Walk",
+      "key": "walk",
+      "value": "Walk outside"
+    },
+    {
+      "type": "text",
+      "title": "Read",
+      "key": "read",
+      "value": "Read"
+    }
+  ],
+  "state": {
+    "water": {
+      "initial": 0,
+      "maximum": 1,
+      "daily": true
+    },
+    "walk": {
+      "initial": 0,
+      "maximum": 1,
+      "daily": true
+    },
+    "read": {
+      "initial": 0,
+      "maximum": 1,
+      "daily": true
+    },
+    "cups": {
+      "initial": 0,
+      "maximum": 8,
+      "daily": true
+    }
+  },
+  "actions": {
+    "water": {
+      "toggle": "water"
+    },
+    "walk": {
+      "toggle": "walk"
+    },
+    "read": {
+      "toggle": "read"
+    },
+    "drink": {
+      "add": {
+        "cups": 1
+      }
+    },
+    "undo": {
+      "add": {
+        "cups": -1
+      }
+    }
+  },
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "Today",
+        "style": {
+          "size": 16,
+          "weight": "bold",
+          "color": "ink",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "water",
+        "value": "{{option.water}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "walk",
+        "value": "{{option.walk}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "read",
+        "value": "{{option.read}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      }
+    ],
+    "spacing": 3
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "toggle",
+            "action": "water",
+            "value": "{{option.water}}",
+            "style": {
+              "size": 16,
+              "weight": "semibold",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "toggle",
+            "action": "walk",
+            "value": "{{option.walk}}",
+            "style": {
+              "size": 16,
+              "weight": "semibold",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "toggle",
+            "action": "read",
+            "value": "{{option.read}}",
+            "style": {
+              "size": 16,
+              "weight": "semibold",
+              "design": "rounded"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "Water  ·  {{state.cups}} / 8",
+            "style": {
+              "size": 18,
+              "weight": "bold",
+              "color": "ink",
+              "design": "rounded"
+            },
+            "transition": {
+              "effect": "numeric",
+              "curve": "snappy",
+              "duration": 0.34
+            }
+          },
+          {
+            "type": "progress",
+            "value": "{{state.cups}}",
+            "transition": {
+              "effect": "fade",
+              "curve": "snappy",
+              "duration": 0.34
+            }
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "button",
+                "action": "drink",
+                "value": "Drink",
+                "style": {
+                  "size": 13,
+                  "design": "rounded",
+                  "weight": "heavy",
+                  "alignment": "center",
+                  "width": 70,
+                  "height": 30,
+                  "radius": 10,
+                  "background": "#446550",
+                  "color": "ink"
+                }
+              },
+              {
+                "type": "button",
+                "action": "undo",
+                "value": "Undo",
+                "style": {
+                  "size": 13,
+                  "design": "rounded",
+                  "weight": "heavy",
+                  "alignment": "center",
+                  "width": 62,
+                  "height": 30,
+                  "radius": 10,
+                  "background": "#446550",
+                  "color": "ink"
+                }
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 10,
+        "style": {
+          "width": 138
+        }
+      }
+    ],
+    "spacing": 8
+  },
+  "largeLayout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "Today",
+        "style": {
+          "size": 28,
+          "weight": "bold",
+          "color": "ink",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "water",
+        "value": "{{option.water}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "walk",
+        "value": "{{option.walk}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "toggle",
+        "action": "read",
+        "value": "{{option.read}}",
+        "style": {
+          "size": 16,
+          "weight": "semibold",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "divider"
+      },
+      {
+        "type": "text",
+        "value": "Water  ·  {{state.cups}} / 8",
+        "style": {
+          "size": 18,
+          "weight": "bold",
+          "color": "ink",
+          "design": "rounded"
+        },
+        "transition": {
+          "effect": "numeric",
+          "curve": "snappy",
+          "duration": 0.34
+        }
+      },
+      {
+        "type": "progress",
+        "value": "{{state.cups}}",
+        "transition": {
+          "effect": "fade",
+          "curve": "snappy",
+          "duration": 0.34
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "button",
+            "action": "drink",
+            "value": "Drink",
+            "style": {
+              "size": 13,
+              "design": "rounded",
+              "weight": "heavy",
+              "alignment": "center",
+              "width": 70,
+              "height": 30,
+              "radius": 10,
+              "background": "#446550",
+              "color": "ink"
+            }
+          },
+          {
+            "type": "button",
+            "action": "undo",
+            "value": "Undo",
+            "style": {
+              "size": 13,
+              "design": "rounded",
+              "weight": "heavy",
+              "alignment": "center",
+              "width": 62,
+              "height": 30,
+              "radius": 10,
+              "background": "#446550",
+              "color": "ink"
+            }
+          }
+        ],
+        "spacing": 6
+      }
+    ],
+    "spacing": 13
+  }
+}

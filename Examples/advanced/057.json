@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "family-calls",
+  "name": "Call my family",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "inset": 12,
+  "layout": {
+    "type": "text",
+    "value": "Choose Large",
+    "font": "headline"
+  },
+  "largeLayout": {
+    "type": "vstack",
+    "spacing": 8,
+    "style": {
+      "alignment": "center"
+    },
+    "children": [
+      {
+        "type": "hstack",
+        "spacing": 8,
+        "children": [
+          {
+            "type": "button",
+            "value": "Anna",
+            "destination": "anna",
+            "style": {
+              "width": 126,
+              "height": 135,
+              "size": 21,
+              "weight": "bold",
+              "alignment": "center",
+              "color": "#FFFFFF",
+              "background": "#173342",
+              "radius": 14
+            }
+          },
+          {
+            "type": "button",
+            "value": "Evan",
+            "destination": "evan",
+            "style": {
+              "width": 126,
+              "height": 135,
+              "size": 21,
+              "weight": "bold",
+              "alignment": "center",
+              "color": "#FFFFFF",
+              "background": "#173342",
+              "radius": 14
+            }
+          }
+        ]
+      },
+      {
+        "type": "hstack",
+        "spacing": 8,
+        "children": [
+          {
+            "type": "button",
+            "value": "Ivan",
+            "destination": "ivan",
+            "style": {
+              "width": 126,
+              "height": 135,
+              "size": 21,
+              "weight": "bold",
+              "alignment": "center",
+              "color": "#FFFFFF",
+              "background": "#173342",
+              "radius": 14
+            }
+          },
+          {
+            "type": "button",
+            "value": "Ella",
+            "destination": "ella",
+            "style": {
+              "width": 126,
+              "height": 135,
+              "size": 21,
+              "weight": "bold",
+              "alignment": "center",
+              "color": "#FFFFFF",
+              "background": "#173342",
+              "radius": 14
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

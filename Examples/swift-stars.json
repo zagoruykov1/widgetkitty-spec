@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "swift-stars",
+  "name": "Swift Stars",
+  "description": "GitHub stars for Swift. Enable the public API in Connections.",
+  "supportedFamilies": ["small", "medium", "large"],
+  "sources": {
+    "stars": {
+      "label": "GitHub stars",
+      "type": "http",
+      "valueType": "number",
+      "request": {
+        "url": "https://api.github.com/repos/swiftlang/swift",
+        "path": "stargazers_count",
+        "interval": 3600
+      }
+    }
+  },
+  "light": {"background":"#202128","foreground":"#FBFBFE","secondary":"#B4B5C4","accent":"#FF995D"},
+  "layout": {
+    "type": "vstack", "spacing": 5,
+    "children": [
+      {"type":"hstack","children":[
+        {"type":"symbol","value":"swift","style":{"color":"accent","size":21}},
+        {"type":"text","value":"Swift","font":"headline"}
+      ]},
+      {"type":"spacer"},
+      {"type":"hstack","children":[
+        {"type":"symbol","value":"star.fill","style":{"color":"accent","size":18}},
+        {"type":"text","value":"{{sources.stars}}","style":{"size":32,"weight":"bold","design":"rounded"}}
+      ]},
+      {"type":"text","value":"{{updated.stars}}","font":"caption","style":{"color":"muted"}}
+    ]
+  }
+}

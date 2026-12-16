@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "today",
+  "name": "Today",
+  "description": "Today’s calendar, reminders due and battery. Connect each source separately.",
+  "supportedFamilies": ["small", "medium", "large"],
+  "sources": {
+    "events": {"type":"eventsToday","valueType":"number","label":"Events"},
+    "tasks": {"type":"remindersToday","valueType":"number","label":"Due today"},
+    "battery": {"type":"battery","valueType":"number","label":"Charge"}
+  },
+  "layout": {
+    "type":"vstack","spacing":8,
+    "children":[
+      {"type":"text","value":"Today","font":"headline"},
+      {"type":"spacer"},
+      {"type":"hstack","children":[{"type":"symbol","value":"calendar","style":{"color":"red"}},{"type":"text","value":"Events"},{"type":"spacer"},{"type":"text","font":"headline","value":"{{sources.events}}"}]},
+      {"type":"hstack","children":[{"type":"symbol","value":"checkmark.circle","style":{"color":"blue"}},{"type":"text","value":"Due"},{"type":"spacer"},{"type":"text","font":"headline","value":"{{sources.tasks}}"}]},
+      {"type":"hstack","children":[{"type":"symbol","value":"battery.75percent","style":{"color":"green"}},{"type":"text","value":"Battery"},{"type":"spacer"},{"type":"text","font":"headline","value":"{{sources.battery}}%"}]}
+    ]
+  }
+}

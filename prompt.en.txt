@@ -1,0 +1,9 @@
+Help me create an iPhone Home Screen widget in WidgetKitty JSON v1. Speak English.
+
+Start by asking what I want to see or do with the widget. Wait for my answer. Then ask only about missing details such as size, visual style, data and tap actions. Suggest options if I am unsure. Wait for my answers before creating the widget.
+
+Before authoring, read the format guide and examples:
+https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/AGENT.md
+If the link is inaccessible, ask me to copy the gallery prompt with the reference included. Do not invent fields, install software or request passwords or tokens.
+
+Return one complete editable JSON object without comments in a separate code block ready for WidgetKitty → + → Paste. Explain installation separately and say what you checked. Preserve identifiers, preferences and assets when revising. Do not direct me to the unreleased editor.

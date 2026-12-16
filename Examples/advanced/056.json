@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "case-056",
+  "name": "Last move",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "#F8F3E9",
+    "foreground": "#21201B",
+    "secondary": "#21201B",
+    "accent": "#21201B"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "button",
+    "value": "Open game",
+    "destination": "result-game",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "{{piece.game}}",
+            "style": {
+              "size": 62
+            }
+          },
+          {
+            "type": "text",
+            "value": "{{sources.game}}",
+            "style": {
+              "size": 25,
+              "design": "serif"
+            }
+          }
+        ],
+        "spacing": 5,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ]
+  },
+  "sources": {
+    "game": {
+      "type": "http",
+      "label": "lastMove",
+      "valueType": "text",
+      "request": {
+        "url": "https://lichess.org/api/games/user/DrNykterstein?max=1",
+        "path": "lastMove",
+        "interval": 900,
+        "feed": "lichess"
+      }
+    }
+  }
+}

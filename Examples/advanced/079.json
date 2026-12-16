@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "case-079",
+  "name": "Load panel",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "light": {
+    "background": "#172424",
+    "foreground": "#E3FAB6",
+    "secondary": "#E3FAB6",
+    "accent": "#E3FAB6"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "MAIN  /  WATTS",
+        "style": {
+          "size": 16,
+          "design": "monospaced"
+        }
+      },
+      {
+        "type": "text",
+        "value": "{{metric.value}} W",
+        "style": {
+          "size": 32,
+          "weight": "bold"
+        },
+        "metric": {
+          "expression": {
+            "source": "total"
+          }
+        }
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "{{item.label}}",
+                "style": {
+                  "size": 14,
+                  "width": 90
+                }
+              },
+              {
+                "type": "progress",
+                "value": "0",
+                "style": {
+                  "width": 115
+                },
+                "bindings": {
+                  "fraction": {
+                    "op": "div",
+                    "args": [
+                      {
+                        "item": true
+                      },
+                      {
+                        "source": "total"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "type": "text",
+                "value": "{{metric.value}}",
+                "style": {
+                  "size": 14,
+                  "design": "monospaced"
+                },
+                "metric": {
+                  "digits": 0
+                }
+              }
+            ],
+            "spacing": 5
+          }
+        ],
+        "spacing": 13,
+        "rows": {
+          "source": "loads",
+          "limit": 5
+        }
+      },
+      {
+        "type": "link",
+        "destination": "energy",
+        "value": "Open energy"
+      }
+    ],
+    "spacing": 16
+  },
+  "sources": {
+    "total": {
+      "type": "http",
+      "label": "$",
+      "valueType": "number",
+      "request": {
+        "url": "https://ha.example.org/api/states",
+        "path": "$",
+        "interval": 900,
+        "bearer": true,
+        "feed": "homeAssistant",
+        "entities": [
+          "sensor.flat_power"
+        ],
+        "series": {
+          "limit": 2
+        }
+      }
+    },
+    "loads": {
+      "type": "http",
+      "label": "$",
+      "valueType": "number",
+      "request": {
+        "url": "https://ha.example.org/api/states",
+        "path": "$",
+        "interval": 900,
+        "bearer": true,
+        "feed": "homeAssistant",
+        "entities": [
+          "sensor.fridge_power",
+          "sensor.oven_power",
+          "sensor.kettle_power",
+          "sensor.desk_power",
+          "sensor.air_power",
+          "sensor.tv_power"
+        ],
+        "series": {
+          "limit": 6,
+          "order": "descending"
+        }
+      }
+    }
+  }
+}

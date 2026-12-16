@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "slo-budget",
+  "name": "Monthly error budget",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "Budget used {{metric.value}}",
+        "metric": {
+          "source": "spent",
+          "format": "percent",
+          "digits": 1
+        },
+        "style": {
+          "size": 16,
+          "weight": "medium"
+        }
+      },
+      {
+        "type": "zstack",
+        "children": [
+          {
+            "type": "progress",
+            "value": "0",
+            "bindings": {
+              "fraction": {
+                "source": "spent"
+              },
+              "visible": {
+                "op": "gte",
+                "args": [
+                  {
+                    "source": "spent"
+                  },
+                  {
+                    "constant": 0
+                  }
+                ]
+              }
+            },
+            "style": {
+              "height": 6,
+              "width": 112,
+              "color": "#10A685"
+            }
+          },
+          {
+            "type": "rectangle",
+            "style": {
+              "width": 2,
+              "height": 22,
+              "color": "#D94E30"
+            },
+            "bindings": {
+              "positionX": {
+                "source": "target"
+              },
+              "positionY": {
+                "constant": 0.5
+              },
+              "visible": {
+                "op": "gte",
+                "args": [
+                  {
+                    "source": "target"
+                  },
+                  {
+                    "constant": 0
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "width": 112,
+          "height": 24
+        }
+      },
+      {
+        "type": "text",
+        "value": "Pace {{metric.value}}",
+        "metric": {
+          "source": "target",
+          "format": "percent",
+          "digits": 1
+        },
+        "style": {
+          "size": 16,
+          "weight": "medium"
+        }
+      }
+    ],
+    "spacing": 6,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "mediumLayout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "MONTHLY ERROR BUDGET",
+        "style": {
+          "tracking": 1,
+          "size": 12
+        }
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "Budget used {{metric.value}}",
+            "metric": {
+              "source": "spent",
+              "format": "percent",
+              "digits": 1
+            },
+            "style": {
+              "size": 16,
+              "weight": "medium"
+            }
+          },
+          {
+            "type": "zstack",
+            "children": [
+              {
+                "type": "progress",
+                "value": "0",
+                "bindings": {
+                  "fraction": {
+                    "source": "spent"
+                  },
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "spent"
+                      },
+                      {
+                        "constant": 0
+                      }
+                    ]
+                  }
+                },
+                "style": {
+                  "height": 6,
+                  "width": 256,
+                  "color": "#10A685"
+                }
+              },
+              {
+                "type": "rectangle",
+                "style": {
+                  "width": 2,
+                  "height": 22,
+                  "color": "#D94E30"
+                },
+                "bindings": {
+                  "positionX": {
+                    "source": "target"
+                  },
+                  "positionY": {
+                    "constant": 0.5
+                  },
+                  "visible": {
+                    "op": "gte",
+                    "args": [
+                      {
+                        "source": "target"
+                      },
+                      {
+                        "constant": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "spacing": 6,
+            "style": {
+              "width": 256,
+              "height": 24
+            }
+          },
+          {
+            "type": "text",
+            "value": "Pace {{metric.value}}",
+            "metric": {
+              "source": "target",
+              "format": "percent",
+              "digits": 1
+            },
+            "style": {
+              "size": 16,
+              "weight": "medium"
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ],
+    "spacing": 6,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "inset": 14,
+  "sources": {
+    "spent": {
+      "type": "http",
+      "label": "Fraction used",
+      "valueType": "number",
+      "request": {
+        "url": "https://monitor.example.org/slo",
+        "path": "spent",
+        "interval": 900
+      }
+    },
+    "target": {
+      "type": "http",
+      "label": "Expected fraction today",
+      "valueType": "number",
+      "request": {
+        "url": "https://monitor.example.org/slo",
+        "path": "target",
+        "interval": 900
+      }
+    }
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "id": "case-016",
+  "name": "Tonight",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "light": {
+    "background": "#F8F3E9",
+    "foreground": "#21201B",
+    "secondary": "#21201B",
+    "accent": "#21201B"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "Tonight   /   running order",
+        "style": {
+          "size": 20,
+          "design": "handwriting"
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "I",
+                "style": {
+                  "size": 18
+                }
+              },
+              {
+                "type": "vstack",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "{{item.label}}",
+                    "style": {
+                      "size": 18,
+                      "design": "handwriting"
+                    },
+                    "paintCases": [
+                      {
+                        "when": {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "item": true
+                            },
+                            {
+                              "constant": 1
+                            }
+                          ]
+                        },
+                        "color": "#98300D"
+                      },
+                      {
+                        "when": {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "item": true
+                            },
+                            {
+                              "constant": 2
+                            }
+                          ]
+                        },
+                        "color": "#206856"
+                      }
+                    ]
+                  }
+                ],
+                "spacing": 5,
+                "rows": {
+                  "source": "first",
+                  "limit": 5
+                }
+              }
+            ],
+            "spacing": 5
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "II",
+                "style": {
+                  "size": 18
+                }
+              },
+              {
+                "type": "vstack",
+                "children": [
+                  {
+                    "type": "text",
+                    "value": "{{item.label}}",
+                    "style": {
+                      "size": 18,
+                      "design": "handwriting"
+                    },
+                    "paintCases": [
+                      {
+                        "when": {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "item": true
+                            },
+                            {
+                              "constant": 1
+                            }
+                          ]
+                        },
+                        "color": "#98300D"
+                      },
+                      {
+                        "when": {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "item": true
+                            },
+                            {
+                              "constant": 2
+                            }
+                          ]
+                        },
+                        "color": "#206856"
+                      }
+                    ]
+                  }
+                ],
+                "spacing": 5,
+                "rows": {
+                  "source": "second",
+                  "limit": 5
+                }
+              }
+            ],
+            "spacing": 5
+          }
+        ],
+        "spacing": 18
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "Encore",
+            "style": {
+              "size": 14,
+              "color": "#98300D"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Replacement",
+            "style": {
+              "size": 14,
+              "color": "#206856"
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "link",
+        "destination": "note",
+        "value": "Open note"
+      }
+    ],
+    "spacing": 5
+  },
+  "sources": {
+    "first": {
+      "type": "shortcut",
+      "label": "first",
+      "valueType": "number",
+      "csv": {
+        "limit": 5,
+        "valueKey": "flag",
+        "labelKey": "song"
+      }
+    },
+    "second": {
+      "type": "shortcut",
+      "label": "second",
+      "valueType": "number",
+      "csv": {
+        "limit": 5,
+        "valueKey": "flag",
+        "labelKey": "song"
+      }
+    }
+  }
+}

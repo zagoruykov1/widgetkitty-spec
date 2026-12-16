@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "id": "star",
+  "name": "Star",
+  "description": "Care for your stunt frog. Stunts spend food and rest. Each bar fades over time.",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "inset": 14,
+  "images": {
+    "olive": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAVBAMAAACuxzMVAAAAHlBMVEUAAAARHRKhrmN3hUq/y4BTYDN8y03//OBPmjnj7K+wAhMeAAAACnRSTlMA////////////fokUVgAAAJJJREFUeNpdjjEOAjEMBMMPYpDM0YYXIIsXkA+g0z0gjUXLE2jQtZT8ll3n7gq2SHastbUpQQKlRVLOZrL6erOFdqVWs8ksA/YF4+s02gVwoKXuSMmm/AftiN9Fnkqgd7wEDDXACZsIrVsFJPV+yxvrPPwL+Zt1xE+Ej7OprsDYMHeYX9zRvtNyxOKcRywaRt/0A5mNMdoYFySNAAAAAElFTkSuQmCC",
+    "coral": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAVBAMAAACuxzMVAAAAHlBMVEUAAAARHRLqlWLKYD7/042ORzB8y03//OBPmjnj7K+tTDyFAAAACnRSTlMA////////////fokUVgAAAJJJREFUeNpdjjEOAjEMBMMPYpDM0YYXIIsXkA+g0z0gjUXLE2jQtZT8ll3n7gq2SHastbUpQQKlRVLOZrL6erOFdqVWs8ksA/YF4+s02gVwoKXuSMmm/AftiN9Fnkqgd7wEDDXACZsIrVsFJPV+yxvrPPwL+Zt1xE+Ej7OprsDYMHeYX9zRvtNyxOKcRywaRt/0A5mNMdoYFySNAAAAAElFTkSuQmCC",
+    "flight": "iVBORw0KGgoAAAANSUhEUgAAAA8AAAAIAQMAAAAcHTexAAAABlBMVEW/y4AAAAA9Z3eeAAAAAnRSTlP/AOW3MEoAAAAhSURBVHjaY2BgYPj3j6FCjoHhHEPBOYYfcgx/9zE8YAMAWjUIVlUhDngAAAAASUVORK5CYII="
+  },
+  "light": {
+    "background": "#1D211E",
+    "gradient": "#193733",
+    "direction": "down",
+    "foreground": "#F4F6DD",
+    "secondary": "#C1CFAC",
+    "accent": "@tint"
+  },
+  "preferences": [
+    {
+      "type": "text",
+      "title": "Pet name",
+      "key": "name",
+      "value": "Star"
+    },
+    {
+      "type": "image",
+      "title": "Helmet",
+      "key": "helmet",
+      "value": "olive",
+      "choices": [
+        "olive",
+        "coral"
+      ]
+    },
+    {
+      "type": "color",
+      "title": "Accent",
+      "key": "tint",
+      "value": "#EFF5D8"
+    }
+  ],
+  "state": {
+    "food": {
+      "initial": 3,
+      "maximum": 5,
+      "decaySeconds": 14400
+    },
+    "fame": {
+      "initial": 2,
+      "maximum": 5,
+      "decaySeconds": 28800
+    },
+    "rest": {
+      "initial": 4,
+      "maximum": 5,
+      "decaySeconds": 21600
+    }
+  },
+  "initialMessage": "Steals scenes",
+  "actions": {
+    "feed": {
+      "add": {
+        "food": 1
+      },
+      "message": "Snack secured!"
+    },
+    "stunt": {
+      "add": {
+        "fame": 1,
+        "food": -1,
+        "rest": -1
+      },
+      "message": "Nailed the stunt!"
+    },
+    "nap": {
+      "add": {
+        "rest": 1
+      },
+      "message": "Ready to roll!"
+    }
+  },
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "image",
+        "value": "@helmet",
+        "style": {
+          "width": 89,
+          "height": 78,
+          "alignment": "center"
+        }
+      },
+      {
+        "type": "text",
+        "value": "{{option.name}}",
+        "style": {
+          "size": 18,
+          "weight": "heavy",
+          "color": "ink",
+          "design": "rounded"
+        }
+      },
+      {
+        "type": "text",
+        "value": "{{action.message}}",
+        "style": {
+          "size": 12,
+          "weight": "medium",
+          "color": "muted",
+          "design": "rounded"
+        }
+      }
+    ],
+    "spacing": 3,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "image",
+            "value": "@helmet",
+            "style": {
+              "width": 95,
+              "height": 83,
+              "alignment": "center"
+            }
+          },
+          {
+            "type": "text",
+            "value": "{{option.name}}",
+            "style": {
+              "size": 18,
+              "weight": "heavy",
+              "color": "ink",
+              "design": "rounded"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Day {{age.days}}",
+            "style": {
+              "size": 11,
+              "weight": "medium",
+              "color": "muted",
+              "design": "rounded"
+            }
+          }
+        ],
+        "spacing": 3,
+        "style": {
+          "alignment": "center"
+        }
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Food",
+                "style": {
+                  "size": 12,
+                  "weight": "bold",
+                  "color": "ink",
+                  "design": "rounded",
+                  "width": 33
+                }
+              },
+              {
+                "type": "meter",
+                "segments": 5,
+                "value": "{{state.food}}",
+                "style": {
+                  "width": 49,
+                  "height": 9,
+                  "color": "accent"
+                }
+              },
+              {
+                "type": "button",
+                "action": "feed",
+                "value": "Feed",
+                "style": {
+                  "size": 13,
+                  "design": "rounded",
+                  "weight": "heavy",
+                  "alignment": "center",
+                  "width": 59,
+                  "height": 30,
+                  "radius": 10,
+                  "background": "accent",
+                  "color": "#12231F"
+                }
+              }
+            ],
+            "spacing": 6
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Fame",
+                "style": {
+                  "size": 12,
+                  "weight": "bold",
+                  "color": "ink",
+                  "design": "rounded",
+                  "width": 33
+                }
+              },
+              {
+                "type": "meter",
+                "segments": 5,
+                "value": "{{state.fame}}",
+                "style": {
+                  "width": 49,
+                  "height": 9,
+                  "color": "accent"
+                }
+              },
+              {
+                "type": "button",
+                "action": "stunt",
+                "value": "Stunt",
+                "style": {
+                  "size": 13,
+                  "design": "rounded",
+                  "weight": "heavy",
+                  "alignment": "center",
+                  "width": 59,
+                  "height": 30,
+                  "radius": 10,
+                  "background": "#446550",
+                  "color": "ink"
+                }
+              }
+            ],
+            "spacing": 6
+          },
+          {
+            "type": "hstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Rest",
+                "style": {
+                  "size": 12,
+                  "weight": "bold",
+                  "color": "ink",
+                  "design": "rounded",
+                  "width": 33
+                }
+              },
+              {
+                "type": "meter",
+                "segments": 5,
+                "value": "{{state.rest}}",
+                "style": {
+                  "width": 49,
+                  "height": 9,
+                  "color": "accent"
+                }
+              },
+              {
+                "type": "button",
+                "action": "nap",
+                "value": "Nap",
+                "style": {
+                  "size": 13,
+                  "design": "rounded",
+                  "weight": "heavy",
+                  "alignment": "center",
+                  "width": 59,
+                  "height": 30,
+                  "radius": 10,
+                  "background": "#446550",
+                  "color": "ink"
+                }
+              }
+            ],
+            "spacing": 6
+          }
+        ],
+        "spacing": 9
+      }
+    ],
+    "spacing": 5,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "largeLayout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "image",
+            "value": "@helmet",
+            "style": {
+              "width": 136,
+              "height": 119,
+              "alignment": "center"
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "image",
+                "value": "flight",
+                "style": {
+                  "width": 52,
+                  "height": 27
+                }
+              },
+              {
+                "type": "text",
+                "value": "{{option.name}}",
+                "style": {
+                  "size": 29,
+                  "weight": "heavy",
+                  "color": "ink",
+                  "design": "rounded"
+                }
+              },
+              {
+                "type": "text",
+                "value": "{{action.message}}",
+                "style": {
+                  "size": 13,
+                  "weight": "medium",
+                  "color": "ink",
+                  "design": "rounded",
+                  "lines": 2
+                }
+              },
+              {
+                "type": "text",
+                "value": "Day {{age.days}}",
+                "style": {
+                  "size": 14,
+                  "weight": "bold",
+                  "color": "muted",
+                  "design": "rounded"
+                }
+              }
+            ],
+            "spacing": 5,
+            "style": {
+              "width": 130
+            }
+          }
+        ],
+        "spacing": 4
+      },
+      {
+        "type": "divider",
+        "style": {
+          "color": "#9FBC91"
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Food",
+                "style": {
+                  "size": 16,
+                  "weight": "heavy",
+                  "color": "ink",
+                  "design": "rounded"
+                }
+              },
+              {
+                "type": "text",
+                "value": "Until {{until.food}}",
+                "style": {
+                  "size": 11,
+                  "weight": "medium",
+                  "color": "muted",
+                  "design": "rounded"
+                }
+              }
+            ],
+            "spacing": 2
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "meter",
+            "segments": 5,
+            "value": "{{state.food}}",
+            "style": {
+              "width": 68,
+              "height": 12,
+              "color": "accent"
+            }
+          },
+          {
+            "type": "button",
+            "action": "feed",
+            "value": "Feed",
+            "style": {
+              "size": 16,
+              "design": "rounded",
+              "weight": "heavy",
+              "alignment": "center",
+              "width": 70,
+              "height": 37,
+              "radius": 10,
+              "background": "accent",
+              "color": "#12231F"
+            }
+          }
+        ],
+        "spacing": 9,
+        "style": {
+          "height": 44
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Fame",
+                "style": {
+                  "size": 16,
+                  "weight": "heavy",
+                  "color": "ink",
+                  "design": "rounded"
+                }
+              },
+              {
+                "type": "text",
+                "value": "Until {{until.fame}}",
+                "style": {
+                  "size": 11,
+                  "weight": "medium",
+                  "color": "muted",
+                  "design": "rounded"
+                }
+              }
+            ],
+            "spacing": 2
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "meter",
+            "segments": 5,
+            "value": "{{state.fame}}",
+            "style": {
+              "width": 68,
+              "height": 12,
+              "color": "accent"
+            }
+          },
+          {
+            "type": "button",
+            "action": "stunt",
+            "value": "Stunt",
+            "style": {
+              "size": 16,
+              "design": "rounded",
+              "weight": "heavy",
+              "alignment": "center",
+              "width": 70,
+              "height": 37,
+              "radius": 10,
+              "background": "#446550",
+              "color": "ink"
+            }
+          }
+        ],
+        "spacing": 9,
+        "style": {
+          "height": 44
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Rest",
+                "style": {
+                  "size": 16,
+                  "weight": "heavy",
+                  "color": "ink",
+                  "design": "rounded"
+                }
+              },
+              {
+                "type": "text",
+                "value": "Until {{until.rest}}",
+                "style": {
+                  "size": 11,
+                  "weight": "medium",
+                  "color": "muted",
+                  "design": "rounded"
+                }
+              }
+            ],
+            "spacing": 2
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "meter",
+            "segments": 5,
+            "value": "{{state.rest}}",
+            "style": {
+              "width": 68,
+              "height": 12,
+              "color": "accent"
+            }
+          },
+          {
+            "type": "button",
+            "action": "nap",
+            "value": "Nap",
+            "style": {
+              "size": 16,
+              "design": "rounded",
+              "weight": "heavy",
+              "alignment": "center",
+              "width": 70,
+              "height": 37,
+              "radius": 10,
+              "background": "#446550",
+              "color": "ink"
+            }
+          }
+        ],
+        "spacing": 9,
+        "style": {
+          "height": 44
+        }
+      }
+    ],
+    "spacing": 10,
+    "style": {
+      "alignment": "center"
+    }
+  }
+}

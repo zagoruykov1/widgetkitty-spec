@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "case-039",
+  "name": "Rock album",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "white",
+    "foreground": "black",
+    "accent": "gray",
+    "secondary": "black"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "dailyPhoto",
+      "valueType": "text",
+      "label": "Climbing album"
+    }
+  },
+  "layout": {
+    "type": "library",
+    "value": "collection"
+  }
+}

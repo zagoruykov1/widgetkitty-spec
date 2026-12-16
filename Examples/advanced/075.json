@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "case-075",
+  "name": "On duty",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "#101827",
+    "foreground": "white",
+    "accent": "#3887C2",
+    "secondary": "white"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "eventWeek",
+      "valueType": "text",
+      "label": "Shift calendar"
+    }
+  },
+  "layout": {
+    "type": "vstack",
+    "spacing": 6,
+    "children": [
+      {
+        "type": "text",
+        "value": "ON DUTY",
+        "font": "headline"
+      },
+      {
+        "type": "library",
+        "value": "collection"
+      }
+    ]
+  }
+}

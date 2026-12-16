@@ -1,0 +1,895 @@
+{
+  "schemaVersion": 1,
+  "id": "vase",
+  "name": "Ink profile",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "zstack",
+    "children": [
+      {
+        "type": "image",
+        "value": "paper",
+        "style": {
+          "width": 120,
+          "height": 120
+        }
+      },
+      {
+        "type": "path",
+        "path": [
+          {
+            "cmd": "M",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.04
+              }
+            ]
+          },
+          {
+            "cmd": "L",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.04
+              }
+            ]
+          },
+          {
+            "cmd": "L",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.24
+              }
+            ]
+          },
+          {
+            "cmd": "C",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.36
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.31
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.5
+              }
+            ]
+          },
+          {
+            "cmd": "Q",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": 200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.66
+              },
+              {
+                "constant": 0.65
+              },
+              {
+                "constant": 0.95
+              }
+            ]
+          },
+          {
+            "cmd": "L",
+            "args": [
+              {
+                "constant": 0.35
+              },
+              {
+                "constant": 0.95
+              }
+            ]
+          },
+          {
+            "cmd": "Q",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.66
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.5
+              }
+            ]
+          },
+          {
+            "cmd": "C",
+            "args": [
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "shoulder"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.31
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.36
+              },
+              {
+                "op": "add",
+                "args": [
+                  {
+                    "constant": 0.5
+                  },
+                  {
+                    "op": "div",
+                    "args": [
+                      {
+                        "state": "neck"
+                      },
+                      {
+                        "constant": -200
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "constant": 0.24
+              }
+            ]
+          },
+          {
+            "cmd": "Z",
+            "args": []
+          }
+        ],
+        "style": {
+          "width": 120,
+          "height": 120,
+          "color": "#172C38",
+          "stroke": 2
+        }
+      }
+    ],
+    "spacing": 6,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "children": [
+      {
+        "type": "zstack",
+        "children": [
+          {
+            "type": "image",
+            "value": "paper",
+            "style": {
+              "width": 120,
+              "height": 120
+            }
+          },
+          {
+            "type": "path",
+            "path": [
+              {
+                "cmd": "M",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.04
+                  }
+                ]
+              },
+              {
+                "cmd": "L",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.04
+                  }
+                ]
+              },
+              {
+                "cmd": "L",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.24
+                  }
+                ]
+              },
+              {
+                "cmd": "C",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.36
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.31
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.5
+                  }
+                ]
+              },
+              {
+                "cmd": "Q",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": 200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.66
+                  },
+                  {
+                    "constant": 0.65
+                  },
+                  {
+                    "constant": 0.95
+                  }
+                ]
+              },
+              {
+                "cmd": "L",
+                "args": [
+                  {
+                    "constant": 0.35
+                  },
+                  {
+                    "constant": 0.95
+                  }
+                ]
+              },
+              {
+                "cmd": "Q",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.66
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.5
+                  }
+                ]
+              },
+              {
+                "cmd": "C",
+                "args": [
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "shoulder"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.31
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.36
+                  },
+                  {
+                    "op": "add",
+                    "args": [
+                      {
+                        "constant": 0.5
+                      },
+                      {
+                        "op": "div",
+                        "args": [
+                          {
+                            "state": "neck"
+                          },
+                          {
+                            "constant": -200
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "constant": 0.24
+                  }
+                ]
+              },
+              {
+                "cmd": "Z",
+                "args": []
+              }
+            ],
+            "style": {
+              "width": 120,
+              "height": 120,
+              "color": "#172C38",
+              "stroke": 2
+            }
+          }
+        ],
+        "spacing": 6,
+        "style": {
+          "alignment": "center"
+        }
+      },
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Neck  {{state.neck}} mm",
+                "style": {
+                  "size": 13,
+                  "weight": "medium"
+                }
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "value": "−",
+                    "action": "neck-less",
+                    "style": {
+                      "width": 46,
+                      "height": 34,
+                      "radius": 12,
+                      "color": "white",
+                      "background": "#364647",
+                      "size": 16,
+                      "weight": "semibold"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "value": "+",
+                    "action": "neck-more",
+                    "style": {
+                      "width": 46,
+                      "height": 34,
+                      "radius": 12,
+                      "color": "white",
+                      "background": "#364647",
+                      "size": 16,
+                      "weight": "semibold"
+                    }
+                  }
+                ],
+                "spacing": 6,
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            "spacing": 1,
+            "style": {
+              "alignment": "center"
+            }
+          },
+          {
+            "type": "vstack",
+            "children": [
+              {
+                "type": "text",
+                "value": "Shoulder  {{state.shoulder}} mm",
+                "style": {
+                  "size": 13,
+                  "weight": "medium"
+                }
+              },
+              {
+                "type": "hstack",
+                "children": [
+                  {
+                    "type": "button",
+                    "value": "−",
+                    "action": "shoulder-less",
+                    "style": {
+                      "width": 46,
+                      "height": 34,
+                      "radius": 12,
+                      "color": "white",
+                      "background": "#364647",
+                      "size": 16,
+                      "weight": "semibold"
+                    }
+                  },
+                  {
+                    "type": "button",
+                    "value": "+",
+                    "action": "shoulder-more",
+                    "style": {
+                      "width": 46,
+                      "height": 34,
+                      "radius": 12,
+                      "color": "white",
+                      "background": "#364647",
+                      "size": 16,
+                      "weight": "semibold"
+                    }
+                  }
+                ],
+                "spacing": 6,
+                "style": {
+                  "alignment": "center"
+                }
+              }
+            ],
+            "spacing": 1,
+            "style": {
+              "alignment": "center"
+            }
+          }
+        ],
+        "spacing": 8,
+        "style": {
+          "alignment": "center"
+        }
+      }
+    ],
+    "spacing": 16,
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "inset": 14,
+  "images": {
+    "paper": "<svg viewBox='0 0 120 120'><rect width='120' height='120' fill='#F8F7EE'/><rect x='10' width='0.5' height='120' fill='#B7D5D5'/><rect y='10' height='0.5' width='120' fill='#B7D5D5'/><rect x='20' width='0.5' height='120' fill='#B7D5D5'/><rect y='20' height='0.5' width='120' fill='#B7D5D5'/><rect x='30' width='0.5' height='120' fill='#B7D5D5'/><rect y='30' height='0.5' width='120' fill='#B7D5D5'/><rect x='40' width='0.5' height='120' fill='#B7D5D5'/><rect y='40' height='0.5' width='120' fill='#B7D5D5'/><rect x='50' width='0.5' height='120' fill='#B7D5D5'/><rect y='50' height='0.5' width='120' fill='#B7D5D5'/><rect x='60' width='0.5' height='120' fill='#B7D5D5'/><rect y='60' height='0.5' width='120' fill='#B7D5D5'/><rect x='70' width='0.5' height='120' fill='#B7D5D5'/><rect y='70' height='0.5' width='120' fill='#B7D5D5'/><rect x='80' width='0.5' height='120' fill='#B7D5D5'/><rect y='80' height='0.5' width='120' fill='#B7D5D5'/><rect x='90' width='0.5' height='120' fill='#B7D5D5'/><rect y='90' height='0.5' width='120' fill='#B7D5D5'/><rect x='100' width='0.5' height='120' fill='#B7D5D5'/><rect y='100' height='0.5' width='120' fill='#B7D5D5'/><rect x='110' width='0.5' height='120' fill='#B7D5D5'/><rect y='110' height='0.5' width='120' fill='#B7D5D5'/></svg>"
+  },
+  "state": {
+    "neck": {
+      "initial": 25,
+      "maximum": 40
+    },
+    "shoulder": {
+      "initial": 75,
+      "maximum": 95
+    }
+  },
+  "actions": {
+    "neck-less": {
+      "add": {
+        "neck": -5
+      },
+      "requires": [
+        {
+          "field": "neck",
+          "minimum": 10,
+          "maximum": 40
+        }
+      ]
+    },
+    "neck-more": {
+      "add": {
+        "neck": 5
+      },
+      "requires": [
+        {
+          "field": "neck",
+          "minimum": 5,
+          "maximum": 40
+        }
+      ]
+    },
+    "shoulder-less": {
+      "add": {
+        "shoulder": -5
+      },
+      "requires": [
+        {
+          "field": "shoulder",
+          "minimum": 50,
+          "maximum": 95
+        }
+      ]
+    },
+    "shoulder-more": {
+      "add": {
+        "shoulder": 5
+      },
+      "requires": [
+        {
+          "field": "shoulder",
+          "minimum": 45,
+          "maximum": 95
+        }
+      ]
+    }
+  }
+}

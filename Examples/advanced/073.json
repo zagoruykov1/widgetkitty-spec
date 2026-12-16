@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "case-073",
+  "name": "Six hours",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "light": {
+    "background": "#111827",
+    "foreground": "white",
+    "secondary": "white",
+    "accent": "white"
+  },
+  "inset": 10,
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "text",
+        "value": "SERVICE  /  LAST 6 H",
+        "style": {
+          "size": 19,
+          "design": "monospaced"
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "RPS",
+            "style": {
+              "size": 15,
+              "color": "mint"
+            }
+          },
+          {
+            "type": "text",
+            "value": "Errors",
+            "style": {
+              "size": 15,
+              "color": "orange"
+            }
+          },
+          {
+            "type": "text",
+            "value": "p99",
+            "style": {
+              "size": 15,
+              "color": "cyan"
+            }
+          },
+          {
+            "type": "text",
+            "value": "┊ Release",
+            "style": {
+              "size": 15
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "zstack",
+        "children": [
+          {
+            "type": "chart",
+            "series": "rps",
+            "style": {
+              "color": "mint",
+              "stroke": 2
+            }
+          },
+          {
+            "type": "chart",
+            "series": "errors",
+            "style": {
+              "color": "orange",
+              "stroke": 2
+            }
+          },
+          {
+            "type": "chart",
+            "series": "delay",
+            "style": {
+              "color": "cyan",
+              "stroke": 2
+            }
+          },
+          {
+            "type": "chart",
+            "series": "releases",
+            "style": {
+              "color": "white",
+              "stroke": 2
+            },
+            "markers": true
+          }
+        ],
+        "spacing": 5,
+        "style": {
+          "height": 174
+        }
+      },
+      {
+        "type": "hstack",
+        "children": [
+          {
+            "type": "text",
+            "value": "{{start.rps}}",
+            "style": {
+              "size": 15
+            }
+          },
+          {
+            "type": "spacer"
+          },
+          {
+            "type": "text",
+            "value": "{{end.rps}}",
+            "style": {
+              "size": 15
+            }
+          }
+        ],
+        "spacing": 5
+      },
+      {
+        "type": "link",
+        "destination": "dashboard",
+        "value": "Open dashboard"
+      }
+    ],
+    "spacing": 5
+  },
+  "sources": {
+    "rps": {
+      "type": "http",
+      "label": "rps",
+      "valueType": "number",
+      "request": {
+        "url": "https://example.org/metrics",
+        "path": "rps",
+        "interval": 900,
+        "series": {
+          "limit": 25,
+          "labelsPath": "time"
+        }
+      }
+    },
+    "errors": {
+      "type": "http",
+      "label": "errors",
+      "valueType": "number",
+      "request": {
+        "url": "https://example.org/metrics",
+        "path": "errors",
+        "interval": 900,
+        "series": {
+          "limit": 25,
+          "labelsPath": "time"
+        }
+      }
+    },
+    "delay": {
+      "type": "http",
+      "label": "delay",
+      "valueType": "number",
+      "request": {
+        "url": "https://example.org/metrics",
+        "path": "delay",
+        "interval": 900,
+        "series": {
+          "limit": 25,
+          "labelsPath": "time"
+        }
+      }
+    },
+    "releases": {
+      "type": "http",
+      "label": "releases",
+      "valueType": "number",
+      "request": {
+        "url": "https://example.org/metrics",
+        "path": "releases",
+        "interval": 900,
+        "series": {
+          "limit": 25,
+          "labelsPath": "time"
+        }
+      }
+    }
+  }
+}

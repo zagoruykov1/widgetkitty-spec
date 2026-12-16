@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "recess-mines",
+  "name": "Recess Mines",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "inset": 12,
+  "light": {
+    "background": "#DAD8DB",
+    "foreground": "#221F29",
+    "accent": "#FF91C4",
+    "secondary": "#686174"
+  },
+  "dark": {
+    "background": "#DAD8DB",
+    "foreground": "#221F29",
+    "accent": "#FF91C4",
+    "secondary": "#686174"
+  },
+  "layout": {
+    "type": "text",
+    "value": "Recess Mines · Choose Medium",
+    "font": "headline"
+  },
+  "mediumLayout": {
+    "type": "board",
+    "board": {
+      "kind": "mines",
+      "columns": 6,
+      "rows": 4,
+      "mines": 5
+    }
+  }
+}

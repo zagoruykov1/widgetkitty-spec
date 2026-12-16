@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "case-017",
+  "name": "Melody seeds",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "light": {
+    "background": "#071927",
+    "foreground": "white",
+    "accent": "#25DED1",
+    "secondary": "white"
+  },
+  "inset": 8,
+  "sources": {
+    "collection": {
+      "type": "library",
+      "library": "recentAudio",
+      "valueType": "text",
+      "label": "Song sketches folder"
+    }
+  },
+  "layout": {
+    "type": "library",
+    "value": "collection"
+  }
+}

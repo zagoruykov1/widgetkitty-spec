@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "year-progress",
+  "name": "Year Progress",
+  "supportedFamilies": ["small", "medium"],
+  "layout": {
+    "type": "vstack",
+    "spacing": 6,
+    "children": [
+      {
+        "type": "hstack",
+        "children": [
+          { "type": "symbol", "value": "calendar" },
+          { "type": "text", "value": "{{date.year}}", "font": "headline" }
+        ]
+      },
+      { "type": "spacer" },
+      { "type": "text", "value": "{{date.yearProgressPercent}}%", "font": "largeTitle" },
+      { "type": "progress", "value": "{{date.yearProgress}}" },
+      { "type": "text", "value": "{{date.daysRemaining}} days left", "font": "caption" }
+    ]
+  }
+}

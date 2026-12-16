@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "daily-quote",
+  "name": "Daily Quote",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "layout": {
+    "type": "vstack",
+    "children": [
+      {
+        "type": "symbol",
+        "value": "quote.opening",
+        "style": {
+          "size": 23
+        }
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "text",
+        "value": "{{daily.quote}}",
+        "style": {
+          "size": 17,
+          "lines": 5,
+          "design": "serif",
+          "weight": "medium"
+        }
+      },
+      {
+        "type": "spacer"
+      },
+      {
+        "type": "text",
+        "value": "DAILY NOTE",
+        "style": {
+          "size": 10,
+          "tracking": 2,
+          "color": "muted",
+          "weight": "bold"
+        }
+      }
+    ],
+    "spacing": 5
+  },
+  "light": {
+    "background": "#FFF4DE",
+    "foreground": "#402719",
+    "accent": "#A54819",
+    "secondary": "#89522E"
+  },
+  "dark": {
+    "background": "#30221C",
+    "foreground": "#FBEFDB",
+    "accent": "#F5AB69",
+    "secondary": "#D4A987"
+  },
+  "quotes": [
+    "Make room for a better question.",
+    "A small start still counts.",
+    "Notice what worked today.",
+    "Give the next idea a little time.",
+    "Choose one thing to finish."
+  ]
+}

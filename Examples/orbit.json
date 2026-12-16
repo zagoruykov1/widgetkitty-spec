@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "id": "orbit",
+  "name": "Orbit",
+  "description": "Tap Wake or Sleep to change a vector companion. Add a private photo behind it.",
+  "supportedFamilies": [
+    "small",
+    "medium",
+    "large"
+  ],
+  "inset": 12,
+  "light": {
+    "background": "#1E1B40",
+    "foreground": "#FFFFFF",
+    "secondary": "#CBC3FF",
+    "accent": "#FFD083"
+  },
+  "images": {
+    "night": "<svg viewBox='0 0 120 120'><rect x='57' y='12' width='6' height='25' rx='3' fill='#C9CADF'/><circle cx='60' cy='12' r='8' fill='#FFBC6C'/><rect x='3' y='49' width='114' height='30' rx='9' fill='#A89BE1'/><rect x='13' y='25' width='94' height='77' rx='25' fill='#EAE8FF'/><rect x='13' y='25' width='94' height='70' rx='25' fill='#FBFAFF'/><rect x='22' y='35' width='76' height='51' rx='19' fill='#231E43'/><rect x='32' y='58' width='18' height='5' rx='3' fill='#C7B9FF'/><rect x='70' y='58' width='18' height='5' rx='3' fill='#C7B9FF'/><ellipse cx='60' cy='70' rx='4' ry='5' fill='#C7B9FF'/></svg>",
+    "day": "<svg viewBox='0 0 120 120'><rect x='57' y='12' width='6' height='25' rx='3' fill='#C9CADF'/><circle cx='60' cy='12' r='8' fill='#FFBC6C'/><rect x='3' y='49' width='114' height='30' rx='9' fill='#A89BE1'/><rect x='13' y='25' width='94' height='77' rx='25' fill='#EAE8FF'/><rect x='13' y='25' width='94' height='70' rx='25' fill='#FBFAFF'/><rect x='22' y='35' width='76' height='51' rx='19' fill='#231E43'/><rect x='36' y='48' width='9' height='21' rx='5' fill='#97F3EF'/><rect x='75' y='48' width='9' height='21' rx='5' fill='#97F3EF'/><path fill='#97F3EF' d='M52 67 Q60 73 68 67 Q60 82 52 67 Z'/></svg>",
+    "sky": "<svg viewBox='0 0 120 120'><circle cx='8' cy='6' r='1' fill='#A89BE1'/><circle cx='24' cy='24' r='1.3' fill='#A89BE1'/><circle cx='48' cy='5' r='0.8' fill='#A89BE1'/><circle cx='60' cy='101' r='0.8' fill='#A89BE1'/><circle cx='89' cy='17' r='1.1' fill='#A89BE1'/><circle cx='110' cy='8' r='1.5' fill='#A89BE1'/><circle cx='104' cy='39' r='0.9' fill='#A89BE1'/><circle cx='5' cy='47' r='1.4' fill='#A89BE1'/><circle cx='108' cy='84' r='1.6' fill='#A89BE1'/><circle cx='14' cy='112' r='1' fill='#A89BE1'/><circle cx='27' cy='91' r='1.4' fill='#A89BE1'/><circle cx='83' cy='96' r='0.7' fill='#A89BE1'/><circle cx='95' cy='112' r='1.4' fill='#A89BE1'/></svg>"
+  },
+  "backdrop": "sky",
+  "backdropOpacity": 0.65,
+  "sprites": {
+    "buddy": {
+      "field": "awake",
+      "frames": [
+        "night",
+        "day"
+      ]
+    }
+  },
+  "state": {
+    "awake": {
+      "initial": 1,
+      "maximum": 1,
+      "labels": [
+        "Wake",
+        "Sleep"
+      ]
+    }
+  },
+  "actions": {
+    "switch": {
+      "cycle": "awake"
+    }
+  },
+  "preferences": [
+    {
+      "key": "nickname",
+      "type": "text",
+      "title": "Robot name",
+      "value": "Nova"
+    }
+  ],
+  "layout": {
+    "type": "vstack",
+    "style": {
+      "alignment": "center"
+    },
+    "spacing": 3,
+    "children": [
+      {
+        "type": "zstack",
+        "style": {
+          "width": 86,
+          "height": 86
+        },
+        "children": [
+          {
+            "type": "circle",
+            "style": {
+              "width": 79.98,
+              "height": 79.98,
+              "color": "#514994"
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "color": "#393469"
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "easeInOut",
+              "duration": 0.4
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "sparkle",
+            "visibleAny": [
+              {
+                "field": "awake",
+                "minimum": 1,
+                "maximum": 1
+              }
+            ],
+            "style": {
+              "color": "accent",
+              "positionX": 0.08,
+              "positionY": 0.14,
+              "size": 15
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          },
+          {
+            "type": "image",
+            "value": "buddy",
+            "style": {
+              "width": 79.12,
+              "height": 79.12,
+              "rotation": -7,
+              "positionX": 0.5,
+              "positionY": 0.5
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "scale": 0.87,
+                  "rotation": 9,
+                  "offsetY": 5
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "smooth",
+              "duration": 0.45
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "zzz",
+            "visibleWhen": {
+              "field": "awake",
+              "minimum": 0,
+              "maximum": 0
+            },
+            "style": {
+              "color": "accent",
+              "size": 18,
+              "positionX": 0.9,
+              "positionY": 0.14,
+              "rotation": 12,
+              "offsetY": -2
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          }
+        ]
+      },
+      {
+        "type": "button",
+        "value": "{{label.awake}}",
+        "action": "switch",
+        "style": {
+          "width": 104,
+          "height": 34,
+          "color": "#221E46",
+          "background": "accent",
+          "radius": 17,
+          "weight": "bold",
+          "size": 15
+        },
+        "styleCases": [
+          {
+            "when": [
+              {
+                "field": "awake",
+                "minimum": 0,
+                "maximum": 0
+              }
+            ],
+            "style": {
+              "background": "#CFC9FF"
+            }
+          }
+        ],
+        "transition": {
+          "effect": "fade",
+          "curve": "smooth",
+          "duration": 0.28
+        }
+      }
+    ]
+  },
+  "mediumLayout": {
+    "type": "hstack",
+    "style": {
+      "alignment": "center"
+    },
+    "spacing": 18,
+    "children": [
+      {
+        "type": "zstack",
+        "style": {
+          "width": 118,
+          "height": 118
+        },
+        "children": [
+          {
+            "type": "circle",
+            "style": {
+              "width": 109.74000000000001,
+              "height": 109.74000000000001,
+              "color": "#514994"
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "color": "#393469"
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "easeInOut",
+              "duration": 0.4
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "sparkle",
+            "visibleAny": [
+              {
+                "field": "awake",
+                "minimum": 1,
+                "maximum": 1
+              }
+            ],
+            "style": {
+              "color": "accent",
+              "positionX": 0.08,
+              "positionY": 0.14,
+              "size": 15
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          },
+          {
+            "type": "image",
+            "value": "buddy",
+            "style": {
+              "width": 108.56,
+              "height": 108.56,
+              "rotation": -7,
+              "positionX": 0.5,
+              "positionY": 0.5
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "scale": 0.87,
+                  "rotation": 9,
+                  "offsetY": 5
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "smooth",
+              "duration": 0.45
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "zzz",
+            "visibleWhen": {
+              "field": "awake",
+              "minimum": 0,
+              "maximum": 0
+            },
+            "style": {
+              "color": "accent",
+              "size": 18,
+              "positionX": 0.9,
+              "positionY": 0.14,
+              "rotation": 12,
+              "offsetY": -2
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          }
+        ]
+      },
+      {
+        "type": "vstack",
+        "spacing": 10,
+        "children": [
+          {
+            "type": "text",
+            "value": "{{option.nickname}}",
+            "style": {
+              "design": "rounded",
+              "size": 26,
+              "weight": "bold"
+            }
+          },
+          {
+            "type": "button",
+            "value": "{{label.awake}}",
+            "action": "switch",
+            "style": {
+              "width": 104,
+              "height": 34,
+              "color": "#221E46",
+              "background": "accent",
+              "radius": 17,
+              "weight": "bold",
+              "size": 15
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "background": "#CFC9FF"
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "smooth",
+              "duration": 0.28
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "largeLayout": {
+    "type": "vstack",
+    "style": {
+      "alignment": "center"
+    },
+    "spacing": 10,
+    "children": [
+      {
+        "type": "zstack",
+        "style": {
+          "width": 200,
+          "height": 200
+        },
+        "children": [
+          {
+            "type": "circle",
+            "style": {
+              "width": 186.0,
+              "height": 186.0,
+              "color": "#514994"
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "color": "#393469"
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "easeInOut",
+              "duration": 0.4
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "sparkle",
+            "visibleAny": [
+              {
+                "field": "awake",
+                "minimum": 1,
+                "maximum": 1
+              }
+            ],
+            "style": {
+              "color": "accent",
+              "positionX": 0.08,
+              "positionY": 0.14,
+              "size": 15
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          },
+          {
+            "type": "image",
+            "value": "buddy",
+            "style": {
+              "width": 184.0,
+              "height": 184.0,
+              "rotation": -7,
+              "positionX": 0.5,
+              "positionY": 0.5
+            },
+            "styleCases": [
+              {
+                "when": [
+                  {
+                    "field": "awake",
+                    "minimum": 0,
+                    "maximum": 0
+                  }
+                ],
+                "style": {
+                  "scale": 0.87,
+                  "rotation": 9,
+                  "offsetY": 5
+                }
+              }
+            ],
+            "transition": {
+              "effect": "fade",
+              "curve": "smooth",
+              "duration": 0.45
+            }
+          },
+          {
+            "type": "symbol",
+            "value": "zzz",
+            "visibleWhen": {
+              "field": "awake",
+              "minimum": 0,
+              "maximum": 0
+            },
+            "style": {
+              "color": "accent",
+              "size": 18,
+              "positionX": 0.9,
+              "positionY": 0.14,
+              "rotation": 12,
+              "offsetY": -2
+            },
+            "transition": {
+              "effect": "scale",
+              "curve": "spring",
+              "duration": 0.38
+            }
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "value": "{{option.nickname}}",
+        "style": {
+          "design": "rounded",
+          "size": 26,
+          "weight": "bold"
+        }
+      },
+      {
+        "type": "button",
+        "value": "{{label.awake}}",
+        "action": "switch",
+        "style": {
+          "width": 104,
+          "height": 34,
+          "color": "#221E46",
+          "background": "accent",
+          "radius": 17,
+          "weight": "bold",
+          "size": 15
+        },
+        "styleCases": [
+          {
+            "when": [
+              {
+                "field": "awake",
+                "minimum": 0,
+                "maximum": 0
+              }
+            ],
+            "style": {
+              "background": "#CFC9FF"
+            }
+          }
+        ],
+        "transition": {
+          "effect": "fade",
+          "curve": "smooth",
+          "duration": 0.28
+        }
+      }
+    ]
+  }
+}
