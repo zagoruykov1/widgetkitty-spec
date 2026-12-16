@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "case-032",
+  "name": "Rest dial",
+  "supportedFamilies": [
+    "small",
+    "medium"
+  ],
+  "inset": 8,
+  "layout": {
+    "type": "zstack",
+    "children": [
+      {
+        "type": "vstack",
+        "children": [
+          {
+            "type": "zstack",
+            "children": [
+              {
+                "type": "image",
+                "value": "dial",
+                "motion": {
+                  "type": "frameAnimation",
+                  "preset": "tick",
+                  "timer": "rest"
+                },
+                "style": {
+                  "width": 120,
+                  "height": 25,
+                  "color": "@ticks"
+                }
+              },
+              {
+                "type": "image",
+                "value": "needle",
+                "style": {
+                  "width": 120,
+                  "height": 25,
+                  "color": "@pointer"
+                }
+              }
+            ]
+          },
+          {
+            "type": "timer",
+            "value": "rest",
+            "style": {
+              "size": 31,
+              "design": "monospaced",
+              "weight": "bold"
+            }
+          },
+          {
+            "type": "button",
+            "value": "{{option.label}}",
+            "action": "rest-start",
+            "style": {
+              "width": 108,
+              "height": 38,
+              "size": 14,
+              "weight": "semibold",
+              "radius": 10,
+              "color": "@ink",
+              "background": "accent"
+            }
+          }
+        ],
+        "style": {
+          "alignment": "center"
+        },
+        "spacing": 5
+      },
+      {
+        "type": "text",
+        "value": "{{option.caption}}",
+        "style": {
+          "size": 10,
+          "weight": "semibold",
+          "color": "muted",
+          "offsetY": 64,
+          "width": 118,
+          "alignment": "center"
+        }
+      }
+    ],
+    "style": {
+      "alignment": "center"
+    }
+  },
+  "actions": {
+    "rest-start": {
+      "timer": {
+        "key": "rest",
+        "operation": "start",
+        "minutesOption": "minutes"
+      }
+    }
+  },
+  "images": {
+    "dial": "<svg viewBox='0 0 120 25'><rect x='2' y='4' width='1' height='16' fill='currentColor'/><rect x='7' y='4' width='1' height='16' fill='currentColor'/><rect x='12' y='4' width='1' height='16' fill='currentColor'/><rect x='17' y='4' width='1' height='16' fill='currentColor'/><rect x='22' y='4' width='1' height='16' fill='currentColor'/><rect x='27' y='4' width='1' height='16' fill='currentColor'/><rect x='32' y='4' width='1' height='16' fill='currentColor'/><rect x='37' y='4' width='1' height='16' fill='currentColor'/><rect x='42' y='4' width='1' height='16' fill='currentColor'/><rect x='47' y='4' width='1' height='16' fill='currentColor'/><rect x='52' y='4' width='1' height='16' fill='currentColor'/><rect x='57' y='4' width='1' height='16' fill='currentColor'/><rect x='62' y='4' width='1' height='16' fill='currentColor'/><rect x='67' y='4' width='1' height='16' fill='currentColor'/><rect x='72' y='4' width='1' height='16' fill='currentColor'/><rect x='77' y='4' width='1' height='16' fill='currentColor'/><rect x='82' y='4' width='1' height='16' fill='currentColor'/><rect x='87' y='4' width='1' height='16' fill='currentColor'/><rect x='92' y='4' width='1' height='16' fill='currentColor'/><rect x='97' y='4' width='1' height='16' fill='currentColor'/><rect x='102' y='4' width='1' height='16' fill='currentColor'/><rect x='107' y='4' width='1' height='16' fill='currentColor'/><rect x='112' y='4' width='1' height='16' fill='currentColor'/><rect x='117' y='4' width='1' height='16' fill='currentColor'/></svg>",
+    "needle": "<svg viewBox='0 0 120 25'><path d='M54 23 L60 13 L66 23 Z' fill='currentColor'/></svg>"
+  },
+  "light": {
+    "background": "@surface",
+    "foreground": "@digits",
+    "accent": "@button",
+    "secondary": "@note"
+  },
+  "controls": [
+    "name"
+  ],
+  "preferences": [
+    {
+      "type": "integer",
+      "key": "minutes",
+      "title": "Duration (min)",
+      "minimum": 1,
+      "maximum": 60,
+      "value": "3"
+    },
+    {
+      "type": "text",
+      "key": "label",
+      "title": "Button text",
+      "value": "Restart"
+    },
+    {
+      "type": "text",
+      "key": "caption",
+      "title": "Background text",
+      "value": " "
+    },
+    {
+      "type": "color",
+      "key": "surface",
+      "title": "Background",
+      "value": "#A93129"
+    },
+    {
+      "type": "color",
+      "key": "digits",
+      "title": "Timer digits",
+      "value": "#FFF6ED"
+    },
+    {
+      "type": "color",
+      "key": "ticks",
+      "title": "Dial marks",
+      "value": "#FFEFE6"
+    },
+    {
+      "type": "color",
+      "key": "pointer",
+      "title": "Pointer",
+      "value": "#F9C457"
+    },
+    {
+      "type": "color",
+      "key": "button",
+      "title": "Button",
+      "value": "#FFD68A"
+    },
+    {
+      "type": "color",
+      "key": "ink",
+      "title": "Button text color",
+      "value": "#162129"
+    },
+    {
+      "type": "color",
+      "key": "note",
+      "title": "Background text color",
+      "value": "#FFF6ED"
+    }
+  ]
+}

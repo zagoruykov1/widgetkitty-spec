@@ -491,7 +491,7 @@
           "properties": {
             "type": {"const": "frameAnimation"},
             "timer": {"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},
-            "preset": {"const":"bite"}
+            "preset": {"enum":["bite","tick"]}
           },
           "required": ["type","timer","preset"]
         },

@@ -2,6 +2,10 @@
 
 Use a UTF-8 object with unique keys. See the [schema](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json) and [reference example](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json). This revision extends the vocabulary while accepting original v1 documents. Older binaries may reject new fields. Unknown keys, explicit nulls and unsupported versions are rejected. Validate before persisting a migration.
 
+## Version 0.14 stepped dial
+
+Use the [tick preset](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md#tick-014) for a scale with a fixed pointer. The frame changes once per elapsed second when the system updates the clock. Earlier builds reject this preset.
+
 ## Version 0.13 image motion
 
 Use [Progress Mask and Frame Animation](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/motion.md) on image nodes only. The optional motion object follows [imageMotion](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Schemas/widget.schema.json#/$defs/imageMotion). Each layout permits four expanded masks. Each reference must resolve to a declared timer. UI updates are estimates. Version 1 documents without motion keep their existing behavior.
