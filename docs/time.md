@@ -1,6 +1,6 @@
 # Timers, local records and random choices
 
-A timer node uses a named local countdown. Declare exactly one duration per key on start or toggle. The key starts with a lowercase ASCII letter and contains up to 32 ASCII letters, digits or underscores. A layout supports eight timers. Start requires seconds, an integer from 1 through 86400. Toggle takes seconds only if it declares the duration. All other operations omit seconds.
+A timer node uses a named local countdown. Declare exactly one duration per key on start or toggle. The key starts with a lowercase ASCII letter and contains up to 32 ASCII letters, digits or underscores. A layout supports eight timers. Start declares a duration. Toggle may declare one. All other operations omit both duration fields. Choose exactly one of `seconds` (a fixed integer from 1 through 86400) or `minutesOption` (the key of an integer preference whose entire range lies within 1–1440). Changing the duration on save clears only timers whose duration changed, including paused sessions. Cancel preserves the saved duration. See the [timer recipe](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/recipes/timer.md).
 
 ```json
 {

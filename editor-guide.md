@@ -13,3 +13,6 @@ Use the gallery's Open editor link or Open in editor on a specific example. The 
 7. Check the final textbox again and explain what changed. Leave the draft for review. Only copy (#copy-json) or download (data-testid="export") when requested. Export before closing the tab. For future revisions keep the JSON.
 
 The browser checks syntax, duplicate keys, schema and selected semantic limits. iPhone import is authoritative. Fonts, transitions and layout are approximations. External services use sample data. The editor cannot grant permissions or update an installed widget.
+
+
+For iPhone personalization, declare controls and preferences in JSON. In Design, change an integer preference to test its value. In Actions, a timer declaration can use fixed seconds or an eligible integer preference in minutes. Try Pomodoro at 25 minutes and verify 25:00 and 0/25 before starting.

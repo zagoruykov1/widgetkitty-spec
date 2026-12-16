@@ -110,6 +110,12 @@ The runtime enforces additional constraints beyond JSON Schema, including calend
 
 ## Author-provided controls and artwork
 
+### Personalization on iPhone
+
+From 0.12 build 15, use `controls` to list built-in fields exposed in the personalization form. Allowed values are `name`, `background` (local photo, scaling and opacity), `eventDate` and `quotes`. Each may occur once. Date and quote controls require the corresponding content. An empty list hides all four. Omitting the list preserves the previous defaults. A previously saved local photo remains manageable. This list affects presentation only. Connection consent, action destinations and preview controls remain available independently.
+
+Expose additional fields only through `preferences`. Supported types are text, choice, color, image and integer. Omit a preference for a fixed value. The integer wheel requires inclusive integer bounds `minimum` and `maximum` within ±1000000, at most 1440 consecutive values and a canonical decimal string `value` within those bounds. Put units in the title. Display the selection with `{{option.key}}`. For a [configurable timer](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/docs/time.md), reference the same key with `minutesOption`. Preferences do not grant any device permissions.
+
 The optional preferences array has up to 16 unique keys. Each entry contains key, title, type and value. Text fields and choice pickers supply {{option.key}} in text. A choice requires a list of choices. Color values bind using @key in palettes and element colors. Image options select a name from choices in the document's images or sprites and bind with @key in image values or backdrop. Each image dictionary entry maps a short ID to inline base64 PNG or an SVG string. Keep at most 12 images and sprites combined. Use backdropOpacity (0–1) over the palette background. See [Star](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/star.json) for a complete document.
 
 ## Local state and actions

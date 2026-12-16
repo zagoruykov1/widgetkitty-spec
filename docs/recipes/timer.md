@@ -10,4 +10,21 @@ For repeating visual phases use minuteProgress. A text metric with expression {"
 
 At 0, 15, 30, 45 and 60 seconds expect minuteProgress 0, 0.25, 0.5, 0.75 and 0. Pause stops the timer and all dependent art. After 1800 seconds expect elapsedMinutes 30, minuteProgress 1, completed 1 and zero remaining. Keep the final state readable if the decorative layer is hidden. Always disclose that the iPhone Home Screen may skip intermediate frames. No automatic alarm.
 
-See [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) for a 30-minute clock with four bites per minute, an illustrated completion state and a restart control.
+### Editable duration
+
+In WidgetKitty 0.12 build 15 or later, include these top-level fields for a user-adjustable countdown.
+
+```json
+{
+  "controls": ["name"],
+  "preferences": [{"type":"integer","key":"duration","title":"Session length (min)","minimum":1,"maximum":60,"value":"30"}],
+  "actions": {
+    "play":{"timer":{"key":"focus","operation":"toggle"}},
+    "restart":{"timer":{"key":"focus","operation":"start","minutesOption":"duration"}}
+  }
+}
+```
+
+Use `{{metric.value}}/{{option.duration}}` with elapsedMinutes. Verify 1, 25 and 60 minutes including restart and completion. Choose a fixed seconds declaration when the duration must stay locked.
+
+See [Pomodoro](https://raw.githubusercontent.com/zagoruykov1/widgetkitty-spec/main/Examples/pomodoro.json) for an adjustable clock defaulting to 30 minutes with four bites per minute, an illustrated completion state and a restart control.

@@ -104,7 +104,20 @@ def check(obj):
     slots = set(obj.get("images", {})) | set(obj.get("sprites", {}))
     actions = obj.get("actions", {})
     timers = [a["timer"] for a in actions.values() if "timer" in a]
-    declared = [timer["key"] for timer in timers if "seconds" in timer]
+    options = {p["key"]: p for p in obj.get("preferences", [])}
+    if len(options) != len(obj.get("preferences", [])):
+        raise ValueError("Duplicate preference key")
+    for option in options.values():
+        if option["type"] == "integer":
+            low, high = option["minimum"], option["maximum"]
+            if high - low > 1439 or not low <= int(option["value"]) <= high:
+                raise ValueError("Invalid integer preference range or value")
+    for timer in timers:
+        if "minutesOption" in timer:
+            opt = options.get(timer["minutesOption"], {})
+            if opt.get("type") != "integer" or opt["minimum"] < 1 or opt["maximum"] > 1440:
+                raise ValueError("Choose an integer preference within 1–1440 minutes")
+    declared = [timer["key"] for timer in timers if "seconds" in timer or "minutesOption" in timer]
     if len(declared) > 8 or len(set(declared)) != len(declared) or any(t["key"] not in declared for t in timers):
         raise ValueError("Declare one duration per timer, up to eight timers")
     for key, rule in actions.items():

@@ -21,6 +21,7 @@ This guide works as plain text. No installation, account, terminal, skill discov
 Read the matching recipe and linked contract before writing JSON. If browsing fails, request the gallery prompt with its reference. For offline use find the corresponding sections below or in the local archive.
 
 - Start with the [action catalog](docs/actions.md). Match each requested tap to a real operation. Check the [machine-readable inventory](Schemas/capabilities.json) and [schema](Schemas/widget.schema.json) for exact fields.
+- Expose only useful [personalization fields](docs/widget-spec.md#personalization-on-iphone) with controls and preferences. Use integer preferences for adjustable minutes and bind the same key to the timer and goal. These fields require 0.12 build 15 or newer.
 - For time, countdowns and changing art use the [timer recipe](docs/recipes/timer.md) and [timer readings](docs/time.md).
 - For counters, toggles, pets and games use [local interactions](docs/recipes/interaction.md), [expressions](docs/expressions.md) and [board controls](docs/boards.md).
 - For APIs, Shortcuts and device data use [connected widgets](docs/recipes/data.md), [connections](docs/connections.md), [library sources](docs/library-sources.md) and [family widgets](docs/family-widgets.md).

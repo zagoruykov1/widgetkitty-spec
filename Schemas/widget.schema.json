@@ -160,6 +160,7 @@
         }
       }
     },
+    "controls": {"type":"array","uniqueItems":true,"maxItems":4,"items":{"enum":["name","background","eventDate","quotes"]}},
     "backdropFit": {"type": "boolean"},
     "backdrop": {
       "type": "string",
@@ -463,7 +464,7 @@
     "expression": {"oneOf":[{"type":"object","additionalProperties":false,"properties":{"timer":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"reading":{"enum":["elapsed","remaining","progress","minuteProgress","elapsedMinutes","running","paused","completed"]}},"required":["timer","reading"]},{"type":"object","additionalProperties":false,"properties":{"constant":{"type":"number","minimum":-1000000000000,"maximum":1000000000000}},"required":["constant"]},{"type":"object","additionalProperties":false,"properties":{"state":{"type":"string","pattern":"^(?:[a-z][a-zA-Z0-9_]{0,31}|[$]week[.][a-z0-9][a-z0-9-]{0,63})$"}},"required":["state"]},{"type":"object","additionalProperties":false,"properties":{"item":{"const":true}},"required":["item"]},{"type":"object","additionalProperties":false,"properties":{"clock":{"enum":["hour","minute","weekday","day","month","yearProgress"]}},"required":["clock"]},{"type":"object","additionalProperties":false,"properties":{"source":{"$ref":"#/$defs/reference"},"operation":{"enum":["first","last","min","max","sum","mean","delta","change"]},"index":{"type":"integer","minimum":0,"maximum":47},"matchRow":{"const":true}},"required":["source"],"maxProperties":2},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["floor","ceil","round","abs"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":1,"maxItems":1}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["add","sub","mul","div","min","max","lt","lte","eq","gt","gte","and","or","coalesce"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":2,"maxItems":2}},"required":["op","args"]},{"type":"object","additionalProperties":false,"properties":{"op":{"enum":["if"]},"args":{"type":"array","items":{"$ref":"#/$defs/expression"},"minItems":3,"maxItems":3}},"required":["op","args"]}]},
     "bindings": {"type":"object","minProperties":1,"maxProperties":12,"propertyNames":{"enum":["width","height","size","padding","radius","opacity","stroke","tracking","offsetX","offsetY","rotation","positionX","positionY","scale","fraction","visible","frame"]},"additionalProperties":{"$ref":"#/$defs/expression"}},
     "paintCases": {"type":"array","minItems":1,"maxItems":8,"items":{"type":"object","additionalProperties":false,"properties":{"when":{"$ref":"#/$defs/expression"},"color":{"$ref":"#/$defs/paint"},"background":{"$ref":"#/$defs/paint"},"border":{"$ref":"#/$defs/paint"}},"required":["when"],"minProperties":2}},
-    "timerAction": {"type":"object","additionalProperties":false,"properties":{"key":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"operation":{"enum":["start","pause","resume","reset","toggle"]},"seconds":{"type":"integer","minimum":1,"maximum":86400}},"required":["key","operation"],"if":{"properties":{"operation":{"const":"start"}}},"then":{"required":["seconds"]},"else":{"if":{"properties":{"operation":{"const":"toggle"}}},"else":{"not":{"required":["seconds"]}}}},
+    "timerAction": {"type":"object","additionalProperties":false,"properties":{"key":{"type":"string","pattern":"^[a-z][a-zA-Z0-9_]{0,31}$"},"operation":{"enum":["start","pause","resume","reset","toggle"]},"seconds":{"type":"integer","minimum":1,"maximum":86400},"minutesOption":{"type":"string","pattern":"^[a-z0-9][a-z0-9-]{0,63}$"}},"required":["key","operation"],"if":{"properties":{"operation":{"const":"start"}}},"then":{"oneOf":[{"required":["seconds"]},{"required":["minutesOption"]}]},"else":{"if":{"properties":{"operation":{"const":"toggle"}}},"else":{"not":{"anyOf":[{"required":["seconds"]},{"required":["minutesOption"]}]}},"then":{"not":{"required":["seconds","minutesOption"]}}}},
     "metric": {
       "type": "object", "additionalProperties": false,
       "properties": {
@@ -943,7 +944,12 @@
     "preference": {
       "type": "object",
       "additionalProperties": false,
+      "if": {"properties":{"type":{"const":"integer"}}},
+      "then": {"required":["minimum","maximum"],"properties":{"value":{"pattern":"^(0|-?[1-9][0-9]{0,6})$"},"choices":false}},
+      "else": {"properties":{"minimum":false,"maximum":false}},
       "properties": {
+        "minimum": {"type":"integer","minimum":-1000000,"maximum":1000000},
+        "maximum": {"type":"integer","minimum":-1000000,"maximum":1000000},
         "key": {
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
@@ -958,6 +964,7 @@
             "color",
             "image",
             "choice",
+            "integer",
             "text"
           ]
         },
